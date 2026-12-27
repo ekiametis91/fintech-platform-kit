@@ -1,0 +1,7 @@
+# Copy to backend.hcl (gitignored) and fill in with core-global's
+# outputs, then: terraform init -backend-config=backend.hcl
+
+bucket         = "<project_name>-terraform-state" # core-global's state_bucket_name output
+key            = "prod/terraform.tfstate"
+region         = "us-east-1"
+dynamodb_table = "<project_name>-terraform-lock" # core-global's lock_table_name output

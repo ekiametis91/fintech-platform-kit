@@ -1,0 +1,11 @@
+# Copy to terraform.tfvars (gitignored) and fill in with real values.
+
+project_name  = "example-kit"
+instance_name = "pr-123"
+region        = "us-east-1"
+vpc_id        = "vpc-xxxxxxxx"
+subnet_ids    = ["subnet-xxxxxxxx", "subnet-yyyyyyyy"]
+
+tags = {
+  Project = "example-kit"
+}

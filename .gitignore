@@ -12,14 +12,18 @@ go.work.sum
 .idea/
 .vscode/
 
-# Terraform local state and overrides (no backend is configured in this
-# repo on purpose — see ADR 0004 and README, "What's deliberately not
-# here" — but keep local experiments out of git regardless)
+# Terraform local state and overrides. This repo never runs `terraform
+# apply` itself — see ADR 0004 and README, "What's deliberately not
+# here" — but keep local experiments and real backend/var files
+# (envs/*/backend.hcl, envs/*/terraform.tfvars) out of git regardless.
 **/.terraform/
+.terraform.lock.hcl
 *.tfstate
 *.tfstate.*
 *.tfvars
 !*.tfvars.example
+*.hcl
+!*.hcl.example
 crash.log
 crash.*.log
 

@@ -43,7 +43,9 @@ services/
                      into a hexagonal layout. Fictional domain, on purpose. ADR 0001.
 
 infra/terraform/    Cloud-agnostic-named modules, AWS as the reference
-                     implementation. Designed, not applied by this repo.
+                     implementation; a sandbox and a prod environment
+                     wiring them together. terraform validate-clean,
+                     never applied by this repo. See its own README.
 
 .github/workflows/  CI: lint, test, build, security scan.
 docs/adr/           Why each decision was made, including the one you'll
@@ -150,10 +152,17 @@ cd services/example-orders && GOWORK=off go test ./...
   worker that actually polls and publishes is specific enough to a
   real broker (SQS, Kafka, NATS) that this kit doesn't pick one for
   you.
-- `terraform apply`. The modules under `infra/terraform` are designed
-  and `terraform validate`-clean, never applied by this repo or its
-  CI — see ADR 0004 and the module READMEs for why, and for what a
-  real environment would need to add (state backend, secrets, DNS).
+- `terraform apply`. The modules and environments under
+  `infra/terraform` are designed and `terraform validate`-clean (CI
+  checks this on every PR), never applied by this repo or its CI — see
+  ADR 0004 and `infra/terraform/README.md` for why, and for what
+  applying any of it for real needs: a VPC (this kit brings none), a
+  `core-global` bootstrap run once by hand, and real
+  `backend.hcl`/`terraform.tfvars` filled in from each environment's
+  own `.example` file.
+- A network (VPC/subnet) module. Every environment takes `vpc_id` and
+  `subnet_ids` as plain input variables — bring your own VPC, managed
+  however the rest of your AWS account already manages one.
 
 ## License
 

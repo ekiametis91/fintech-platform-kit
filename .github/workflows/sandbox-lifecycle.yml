@@ -1,0 +1,101 @@
+# Manually-triggered only (workflow_dispatch; no push/pull_request
+# trigger) — this workflow, if ever run, would actually call
+# `terraform apply`/`destroy` against a real AWS account, which is
+# exactly what this repository otherwise never does (see the root
+# README's "what's deliberately not here" and ADR 0004). It is included
+# as a design artifact of the FinOps "ephemeral sandbox" pattern this
+# kit documents, not as something wired up to run: it has no AWS
+# credentials configured (there are no repo secrets for them), so it
+# cannot execute even if dispatched, until an operator deliberately
+# adds AWS_ROLE_ARN (for actions/configure-aws-credentials' OIDC
+# role-assumption, never a long-lived access key) as a repo or
+# environment secret.
+name: sandbox-lifecycle
+
+on:
+  workflow_dispatch:
+    inputs:
+      action:
+        description: "up: terraform apply. pause: stop (not destroy) the compute capacity. destroy: terraform destroy."
+        required: true
+        type: choice
+        options: [up, pause, destroy]
+      instance_name:
+        description: "Matches envs/sandbox's instance_name variable — identifies which ephemeral sandbox this run targets."
+        required: true
+        type: string
+
+permissions:
+  contents: read
+  id-token: write # for OIDC role assumption, once AWS_ROLE_ARN is configured
+
+env:
+  TF_WORKING_DIR: infra/terraform/envs/sandbox
+  # Non-secret environment variables (VPC/subnets, project name) come
+  # from this repo's own Actions "variables" (Settings > Secrets and
+  # variables > Actions > Variables), never from a committed .tfvars —
+  # Terraform reads TF_VAR_* automatically.
+  TF_VAR_project_name: ${{ vars.PROJECT_NAME }}
+  TF_VAR_vpc_id: ${{ vars.SANDBOX_VPC_ID }}
+  TF_VAR_subnet_ids: ${{ vars.SANDBOX_SUBNET_IDS }}
+
+jobs:
+  up:
+    if: inputs.action == 'up'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hashicorp/setup-terraform@v3
+      - name: configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ secrets.AWS_ROLE_ARN }}
+          aws-region: us-east-1
+      - name: terraform init
+        working-directory: ${{ env.TF_WORKING_DIR }}
+        run: terraform init -backend-config="key=sandbox/${{ inputs.instance_name }}.tfstate"
+      - name: terraform apply
+        working-directory: ${{ env.TF_WORKING_DIR }}
+        run: terraform apply -auto-approve -var="instance_name=${{ inputs.instance_name }}"
+
+  pause:
+    if: inputs.action == 'pause'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hashicorp/setup-terraform@v3
+      - name: configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ secrets.AWS_ROLE_ARN }}
+          aws-region: us-east-1
+      - name: terraform init
+        working-directory: ${{ env.TF_WORKING_DIR }}
+        run: terraform init -backend-config="key=sandbox/${{ inputs.instance_name }}.tfstate"
+      # "Pause" scales the ECS compute fleet to zero (stops paying for
+      # EC2 and task time) without destroying the database, cache,
+      # queues or secrets — resuming is `up` again, not a rebuild.
+      - name: scale compute to zero
+        working-directory: ${{ env.TF_WORKING_DIR }}
+        run: |
+          terraform apply -auto-approve \
+            -var="instance_name=${{ inputs.instance_name }}" \
+            -var="min_size=0" -var="max_size=0" -var="desired_capacity=0"
+
+  destroy:
+    if: inputs.action == 'destroy'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hashicorp/setup-terraform@v3
+      - name: configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ secrets.AWS_ROLE_ARN }}
+          aws-region: us-east-1
+      - name: terraform init
+        working-directory: ${{ env.TF_WORKING_DIR }}
+        run: terraform init -backend-config="key=sandbox/${{ inputs.instance_name }}.tfstate"
+      - name: terraform destroy
+        working-directory: ${{ env.TF_WORKING_DIR }}
+        run: terraform destroy -auto-approve -var="instance_name=${{ inputs.instance_name }}"

@@ -1,0 +1,11 @@
+# Copy to backend.hcl (gitignored) and fill in with core-global's
+# outputs, then: terraform init -backend-config=backend.hcl
+#
+# key is deliberately per-instance (not just "sandbox/terraform.tfstate")
+# so that two ephemeral sandboxes — a PR preview and a manual one, say —
+# never share state. A reasonable convention: "sandbox/<branch-or-PR>.tfstate".
+
+bucket         = "<project_name>-terraform-state" # core-global's state_bucket_name output
+key            = "sandbox/<instance-name>.tfstate"
+region         = "us-east-1"
+dynamodb_table = "<project_name>-terraform-lock" # core-global's lock_table_name output
