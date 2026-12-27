@@ -1,0 +1,79 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.23"
+          cache: false
+
+      - name: gofmt
+        run: make fmt-check
+
+      - name: vet
+        run: make vet
+
+      - name: test
+        run: make test
+
+      - name: build
+        run: make build
+
+  security:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.23"
+          cache: false
+
+      - name: install gosec
+        run: go install github.com/securego/gosec/v2/cmd/gosec@latest
+
+      - name: gosec
+        run: |
+          for m in pkg/money pkg/observability pkg/resilience pkg/concurrency pkg/events pkg/auth services/example-orders; do
+            echo "==> gosec $m"
+            (cd "$m" && GOWORK=off "$(go env GOPATH)/bin/gosec" ./...)
+          done
+
+      - name: govulncheck
+        run: |
+          go install golang.org/x/vuln/cmd/govulncheck@latest
+          for m in pkg/money pkg/observability pkg/resilience pkg/concurrency pkg/events pkg/auth services/example-orders; do
+            echo "==> govulncheck $m"
+            (cd "$m" && GOWORK=off "$(go env GOPATH)/bin/govulncheck" ./...)
+          done
+
+  terraform:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: hashicorp/setup-terraform@v3
+
+      - name: terraform fmt check
+        run: terraform fmt -check -recursive infra/terraform
+
+      - name: terraform validate
+        run: |
+          set -e
+          for dir in $(find infra/terraform -mindepth 1 -maxdepth 3 -type d -exec test -e '{}/main.tf' \; -print); do
+            echo "==> validate $dir"
+            terraform -chdir="$dir" init -backend=false -input=false
+            terraform -chdir="$dir" validate
+          done

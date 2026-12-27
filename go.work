@@ -1,0 +1,11 @@
+go 1.26.0
+
+use (
+	./pkg/money
+	./pkg/observability
+	./pkg/resilience
+	./pkg/concurrency
+	./pkg/events
+	./pkg/auth
+	./services/example-orders
+)

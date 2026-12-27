@@ -1,0 +1,29 @@
+# Build artifacts
+/bin/
+*.exe
+*.test
+*.out
+
+# Go workspace-local state (go.work itself is committed; this is not)
+go.work.sum
+
+# Editor/OS noise
+.DS_Store
+.idea/
+.vscode/
+
+# Terraform local state and overrides (no backend is configured in this
+# repo on purpose — see ADR 0004 and README, "What's deliberately not
+# here" — but keep local experiments out of git regardless)
+**/.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+!*.tfvars.example
+crash.log
+crash.*.log
+
+# Local env files
+.env
+.env.*
+!.env.example
