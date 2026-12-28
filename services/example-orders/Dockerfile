@@ -15,11 +15,12 @@ ENV CGO_ENABLED=0 GOWORK=off
 RUN go build -o /out/api ./cmd/api
 RUN go build -o /out/relay ./cmd/relay
 RUN go build -o /out/settlement-consumer ./cmd/settlement-consumer
+RUN go build -o /out/reconcile ./cmd/reconcile
 
-# Three final stages — docker-compose.yml's example-orders-api and
+# Four final stages — docker-compose.yml's example-orders-api and
 # example-orders-relay, and docker-compose.cqrs.yml's
-# example-orders-settlement-consumer, each pick their own via
-# `target:`, sharing the build stage above.
+# example-orders-settlement-consumer and example-orders-reconcile,
+# each pick their own via `target:`, sharing the build stage above.
 FROM gcr.io/distroless/static-debian12 AS api
 COPY --from=build /out/api /api
 EXPOSE 8080
@@ -32,3 +33,7 @@ ENTRYPOINT ["/relay"]
 FROM gcr.io/distroless/static-debian12 AS settlement-consumer
 COPY --from=build /out/settlement-consumer /settlement-consumer
 ENTRYPOINT ["/settlement-consumer"]
+
+FROM gcr.io/distroless/static-debian12 AS reconcile
+COPY --from=build /out/reconcile /reconcile
+ENTRYPOINT ["/reconcile"]

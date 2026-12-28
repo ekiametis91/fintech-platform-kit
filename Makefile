@@ -64,3 +64,4 @@ proto-breaking:
 proto-go:
 	cd proto && buf generate --template buf.gen.orders-go.yaml --path orders/v1 --path common/v1
 	cd proto && buf generate --template buf.gen.wallet-go.yaml --path wallet/v1 --path common/v1
+	cd proto && buf generate --template buf.gen.orders-wallet-client-go.yaml --path wallet/v1 --path common/v1

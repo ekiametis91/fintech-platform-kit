@@ -6,9 +6,13 @@ transport (ADR 0010) — not a Go module, not generated code, just the
 
 ```
 proto/
-  buf.yaml                 lint + breaking-change config
-  buf.gen.orders-go.yaml   generates orders.v1 into example-orders' own module
-  buf.gen.wallet-go.yaml   generates wallet.v1 into wallet-ledger's own module
+  buf.yaml                             lint + breaking-change config
+  buf.gen.orders-go.yaml                generates orders.v1 into example-orders' own module
+  buf.gen.wallet-go.yaml                generates wallet.v1 into wallet-ledger's own module
+  buf.gen.orders-wallet-client-go.yaml  generates wallet.v1's *client* side into
+                                        example-orders' own module — ADR 0011's
+                                        reconciliation sweep, the one place
+                                        example-orders calls wallet-ledger directly
   common/v1/common.proto   ErrorDetail — the (code, message) every
                            service's connect adapter attaches to an
                            RPC error
@@ -39,6 +43,17 @@ eventually the BFF's own codegen directory — never into a new shared
 package. This keeps the module-per-service boundary this kit already
 has (ADR 0001) intact: nothing about adding ConnectRPC changes which
 Go module imports which.
+
+`wallet.v1` is generated into *two* Go modules —
+`services/wallet-ledger` (the handler side) and, for ADR 0011's
+reconciliation sweep, `services/example-orders` (the client side
+only). `wallet.proto`'s own `go_package` can only name one of them as
+its default; `buf.gen.orders-wallet-client-go.yaml`'s `M` overrides
+(`Mwallet/v1/wallet.proto=...`, `Mcommon/v1/common.proto=...`) redirect
+just that one generation's cross-file imports to example-orders' own
+path instead — the standard protobuf idiom for "one schema, generated
+into a module that isn't the one named in the file," not a change to
+the contract itself.
 
 ## Removing this
 

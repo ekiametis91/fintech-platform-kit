@@ -1,14 +1,13 @@
 // Package memory implements this service's outbound ports in-memory —
-// used by the demo's default wiring and by the use case tests. A
-// Postgres adapter implementing the same ports (pgx + sqlc, migrations
-// under services/example-orders/migrations) is the natural next step for
-// anyone forking this kit for a real service; it is intentionally not
-// included here half-finished.
+// used by the demo's default wiring (no DATABASE_URL) and by the use
+// case tests. See ../postgres for the real, database-backed adapter
+// implementing the exact same ports.
 package memory
 
 import (
 	"context"
 	"sync"
+	"time"
 
 	"github.com/ekiametis91/go-fintech-saas-kit/services/example-orders/internal/application/ports"
 	"github.com/ekiametis91/go-fintech-saas-kit/services/example-orders/internal/domain"
@@ -48,4 +47,17 @@ func (r *OrderRepository) FindByID(ctx context.Context, id uuid.UUID) (*domain.O
 
 func (r *OrderRepository) WithTransaction(ctx context.Context, fn func(ctx context.Context, tx any) error) error {
 	return fn(ctx, nil)
+}
+
+func (r *OrderRepository) ListStalePendingWalletOrders(ctx context.Context, olderThan time.Time) ([]*domain.Order, error) {
+	r.mu.Lock()
+	defer r.mu.Unlock()
+	var out []*domain.Order
+	for _, order := range r.orders {
+		order := order
+		if order.Status == domain.StatusPending && order.WalletID != "" && order.CreatedAt.Before(olderThan) {
+			out = append(out, &order)
+		}
+	}
+	return out, nil
 }

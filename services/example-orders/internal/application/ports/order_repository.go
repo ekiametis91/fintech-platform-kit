@@ -7,6 +7,7 @@ package ports
 import (
 	"context"
 	"errors"
+	"time"
 
 	"github.com/ekiametis91/go-fintech-saas-kit/services/example-orders/internal/domain"
 	"github.com/google/uuid"
@@ -30,4 +31,10 @@ type OrderRepository interface {
 	// decides "this Save and this outbox write must be atomic", without
 	// the use case importing any particular SQL driver.
 	WithTransaction(ctx context.Context, fn func(ctx context.Context, tx any) error) error
+	// ListStalePendingWalletOrders returns every wallet-paid order
+	// (WalletID set) still Pending after olderThan — internal/reconcile's
+	// input for ADR 0011's cross-service sweep: the one failure Kafka's
+	// own at-least-once redelivery doesn't cover, an event lost outright
+	// rather than merely delayed.
+	ListStalePendingWalletOrders(ctx context.Context, olderThan time.Time) ([]*domain.Order, error)
 }

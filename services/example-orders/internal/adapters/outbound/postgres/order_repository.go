@@ -148,6 +148,58 @@ func (r *OrderRepository) FindByID(ctx context.Context, id uuid.UUID) (*domain.O
 	}, nil
 }
 
+// ListStalePendingWalletOrders loads every wallet-paid order still
+// Pending after olderThan, items included — see ports.OrderRepository's
+// own doc comment for why this exists.
+func (r *OrderRepository) ListStalePendingWalletOrders(ctx context.Context, olderThan time.Time) ([]*domain.Order, error) {
+	rows, err := r.pool.Query(ctx, `
+		SELECT id, customer_id, total_cents, currency, status, created_at, wallet_id
+		FROM orders
+		WHERE status = 'pending' AND wallet_id <> '' AND created_at < $1
+		ORDER BY created_at
+	`, olderThan)
+	if err != nil {
+		return nil, fmt.Errorf("postgres: list stale pending wallet orders: %w", err)
+	}
+	defer rows.Close()
+
+	var out []*domain.Order
+	for rows.Next() {
+		var (
+			id         uuid.UUID
+			customerID string
+			totalCents int64
+			currency   string
+			status     string
+			createdAt  time.Time
+			walletID   string
+		)
+		if err := rows.Scan(&id, &customerID, &totalCents, &currency, &status, &createdAt, &walletID); err != nil {
+			return nil, fmt.Errorf("postgres: scan stale pending wallet order: %w", err)
+		}
+		out = append(out, &domain.Order{
+			ID:         id,
+			CustomerID: customerID,
+			WalletID:   walletID,
+			Total:      money.FromCents(totalCents, money.Currency(currency)),
+			Status:     domain.Status(status),
+			CreatedAt:  createdAt,
+		})
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+
+	for _, order := range out {
+		items, err := r.findItems(ctx, order.ID)
+		if err != nil {
+			return nil, err
+		}
+		order.Items = items
+	}
+	return out, nil
+}
+
 func (r *OrderRepository) findItems(ctx context.Context, orderID uuid.UUID) ([]domain.LineItem, error) {
 	rows, err := r.pool.Query(ctx, `
 		SELECT sku, quantity, unit_price_cents, currency

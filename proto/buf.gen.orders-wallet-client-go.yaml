@@ -1,0 +1,37 @@
+# Generates wallet.v1's client-side Go code into example-orders' own
+# module — not wallet-ledger's. example-orders never implements
+# WalletServiceHandler (it is not a wallet-ledger instance); it only
+# ever constructs a WalletServiceClient, for internal/reconcile's one
+# synchronous call out (ADR 0010, ADR 0011). Same "generated code lives
+# in every module that needs it, never a shared one" rule as every
+# other proto-go-* template — the handler-side code this also generates
+# is unused here and harmless, exactly as uncalled code in any other
+# generated client library is.
+#
+# The M overrides below exist because wallet.proto's own go_package
+# points at wallet-ledger's module (it has to point somewhere, and
+# that's its primary, handler-owning module) — protoc-gen-connect-go's
+# wallet.connect.go imports the sibling .pb.go's message types via
+# exactly that import path, even when both land in the same `out`
+# here, because walletv1connect is its own Go package, one directory
+# below walletv1. Without this override, the generated code here would
+# try to import wallet-ledger's module path from inside example-orders'
+# own module and fail to resolve. Mcommon/v1 is the same fix, needed
+# for the same reason, for ErrorDetail.
+#
+# Invoked with --path wallet/v1 --path common/v1 (see Makefile's
+# proto-go target) so this template only ever touches those files.
+version: v2
+plugins:
+  - local: protoc-gen-go
+    out: ../services/example-orders/internal/adapters/outbound/connect/gen
+    opt:
+      - paths=source_relative
+      - Mwallet/v1/wallet.proto=github.com/ekiametis91/go-fintech-saas-kit/services/example-orders/internal/adapters/outbound/connect/gen/wallet/v1
+      - Mcommon/v1/common.proto=github.com/ekiametis91/go-fintech-saas-kit/services/example-orders/internal/adapters/outbound/connect/gen/common/v1
+  - local: protoc-gen-connect-go
+    out: ../services/example-orders/internal/adapters/outbound/connect/gen
+    opt:
+      - paths=source_relative
+      - Mwallet/v1/wallet.proto=github.com/ekiametis91/go-fintech-saas-kit/services/example-orders/internal/adapters/outbound/connect/gen/wallet/v1
+      - Mcommon/v1/common.proto=github.com/ekiametis91/go-fintech-saas-kit/services/example-orders/internal/adapters/outbound/connect/gen/common/v1

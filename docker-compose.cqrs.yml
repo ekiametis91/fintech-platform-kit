@@ -116,3 +116,28 @@ services:
     environment:
       DATABASE_URL: postgres://postgres:devpassword@postgres-orders:5432/example_orders
       KAFKA_BROKERS: kafka:9092
+
+  # One-shot sweep for the one gap the two settlement-consumers above
+  # don't cover on their own: an event lost outright, not merely
+  # delayed. Calls wallet-ledger-api directly over ConnectRPC — not
+  # through Kafka — so it only needs that service's API to be up, not
+  # the broker. Run on demand, same profile-gated, run-when-asked shape
+  # as wallet-ledger-reconcile:
+  #
+  #   docker compose run --rm example-orders-reconcile
+  example-orders-reconcile:
+    build:
+      context: .
+      dockerfile: services/example-orders/Dockerfile
+      target: reconcile
+    depends_on:
+      postgres-orders:
+        condition: service_healthy
+      wallet-ledger-api:
+        condition: service_started
+    environment:
+      DATABASE_URL: postgres://postgres:devpassword@postgres-orders:5432/example_orders
+      WALLET_LEDGER_URL: http://wallet-ledger-api:8081
+      WALLET_LEDGER_JWT_SECRET: dev-only-secret-at-least-32-bytes-long!
+    profiles:
+      - tools
