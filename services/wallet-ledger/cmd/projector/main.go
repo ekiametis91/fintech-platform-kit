@@ -14,11 +14,11 @@ import (
 	"strings"
 	"syscall"
 
-	"github.com/ekiametis91/go-fintech-saas-kit/pkg/broker/kafka"
-	"github.com/ekiametis91/go-fintech-saas-kit/pkg/observability"
-	"github.com/ekiametis91/go-fintech-saas-kit/services/wallet-ledger/internal/adapters/outbound/elasticsearch"
-	"github.com/ekiametis91/go-fintech-saas-kit/services/wallet-ledger/internal/adapters/outbound/postgres"
-	"github.com/ekiametis91/go-fintech-saas-kit/services/wallet-ledger/internal/projector"
+	"github.com/ekiametis91/fintech-platform-kit/pkg/broker/kafka"
+	"github.com/ekiametis91/fintech-platform-kit/pkg/observability"
+	"github.com/ekiametis91/fintech-platform-kit/services/wallet-ledger/internal/adapters/outbound/elasticsearch"
+	"github.com/ekiametis91/fintech-platform-kit/services/wallet-ledger/internal/adapters/outbound/postgres"
+	"github.com/ekiametis91/fintech-platform-kit/services/wallet-ledger/internal/projector"
 	"github.com/jackc/pgx/v5/pgxpool"
 )
 

@@ -1,4 +1,4 @@
-module github.com/ekiametis91/go-fintech-saas-kit/pkg/money
+module github.com/ekiametis91/fintech-platform-kit/pkg/money
 
 go 1.23
 

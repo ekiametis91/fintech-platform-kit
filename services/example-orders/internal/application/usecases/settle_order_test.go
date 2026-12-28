@@ -6,9 +6,9 @@ import (
 	"log/slog"
 	"testing"
 
-	"github.com/ekiametis91/go-fintech-saas-kit/pkg/events"
-	"github.com/ekiametis91/go-fintech-saas-kit/services/example-orders/internal/adapters/outbound/memory"
-	"github.com/ekiametis91/go-fintech-saas-kit/services/example-orders/internal/domain"
+	"github.com/ekiametis91/fintech-platform-kit/pkg/events"
+	"github.com/ekiametis91/fintech-platform-kit/services/example-orders/internal/adapters/outbound/memory"
+	"github.com/ekiametis91/fintech-platform-kit/services/example-orders/internal/domain"
 )
 
 func newWalletPaidOrder(t *testing.T, repo *memory.OrderRepository, outbox events.OutboxWriter) *domain.Order {

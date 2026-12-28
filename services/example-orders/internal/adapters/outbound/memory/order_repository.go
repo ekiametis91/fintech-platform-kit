@@ -9,8 +9,8 @@ import (
 	"sync"
 	"time"
 
-	"github.com/ekiametis91/go-fintech-saas-kit/services/example-orders/internal/application/ports"
-	"github.com/ekiametis91/go-fintech-saas-kit/services/example-orders/internal/domain"
+	"github.com/ekiametis91/fintech-platform-kit/services/example-orders/internal/application/ports"
+	"github.com/ekiametis91/fintech-platform-kit/services/example-orders/internal/domain"
 	"github.com/google/uuid"
 )
 

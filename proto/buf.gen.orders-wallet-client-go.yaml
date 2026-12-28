@@ -27,11 +27,11 @@ plugins:
     out: ../services/example-orders/internal/adapters/outbound/connect/gen
     opt:
       - paths=source_relative
-      - Mwallet/v1/wallet.proto=github.com/ekiametis91/go-fintech-saas-kit/services/example-orders/internal/adapters/outbound/connect/gen/wallet/v1
-      - Mcommon/v1/common.proto=github.com/ekiametis91/go-fintech-saas-kit/services/example-orders/internal/adapters/outbound/connect/gen/common/v1
+      - Mwallet/v1/wallet.proto=github.com/ekiametis91/fintech-platform-kit/services/example-orders/internal/adapters/outbound/connect/gen/wallet/v1
+      - Mcommon/v1/common.proto=github.com/ekiametis91/fintech-platform-kit/services/example-orders/internal/adapters/outbound/connect/gen/common/v1
   - local: protoc-gen-connect-go
     out: ../services/example-orders/internal/adapters/outbound/connect/gen
     opt:
       - paths=source_relative
-      - Mwallet/v1/wallet.proto=github.com/ekiametis91/go-fintech-saas-kit/services/example-orders/internal/adapters/outbound/connect/gen/wallet/v1
-      - Mcommon/v1/common.proto=github.com/ekiametis91/go-fintech-saas-kit/services/example-orders/internal/adapters/outbound/connect/gen/common/v1
+      - Mwallet/v1/wallet.proto=github.com/ekiametis91/fintech-platform-kit/services/example-orders/internal/adapters/outbound/connect/gen/wallet/v1
+      - Mcommon/v1/common.proto=github.com/ekiametis91/fintech-platform-kit/services/example-orders/internal/adapters/outbound/connect/gen/common/v1

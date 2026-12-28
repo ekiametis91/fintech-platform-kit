@@ -1,3 +1,3 @@
-module github.com/ekiametis91/go-fintech-saas-kit/pkg/saga
+module github.com/ekiametis91/fintech-platform-kit/pkg/saga
 
 go 1.23

@@ -3,7 +3,7 @@ package ports
 import (
 	"context"
 
-	"github.com/ekiametis91/go-fintech-saas-kit/pkg/money"
+	"github.com/ekiametis91/fintech-platform-kit/pkg/money"
 )
 
 // PaymentGateway charges an amount for an order. It is the one port in

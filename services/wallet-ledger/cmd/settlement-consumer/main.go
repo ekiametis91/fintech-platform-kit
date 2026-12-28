@@ -17,13 +17,13 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/ekiametis91/go-fintech-saas-kit/pkg/broker/kafka"
-	"github.com/ekiametis91/go-fintech-saas-kit/pkg/observability"
-	"github.com/ekiametis91/go-fintech-saas-kit/pkg/resilience"
-	"github.com/ekiametis91/go-fintech-saas-kit/services/wallet-ledger/internal/adapters/outbound/memory"
-	"github.com/ekiametis91/go-fintech-saas-kit/services/wallet-ledger/internal/adapters/outbound/postgres"
-	"github.com/ekiametis91/go-fintech-saas-kit/services/wallet-ledger/internal/application/usecases"
-	"github.com/ekiametis91/go-fintech-saas-kit/services/wallet-ledger/internal/settlement"
+	"github.com/ekiametis91/fintech-platform-kit/pkg/broker/kafka"
+	"github.com/ekiametis91/fintech-platform-kit/pkg/observability"
+	"github.com/ekiametis91/fintech-platform-kit/pkg/resilience"
+	"github.com/ekiametis91/fintech-platform-kit/services/wallet-ledger/internal/adapters/outbound/memory"
+	"github.com/ekiametis91/fintech-platform-kit/services/wallet-ledger/internal/adapters/outbound/postgres"
+	"github.com/ekiametis91/fintech-platform-kit/services/wallet-ledger/internal/application/usecases"
+	"github.com/ekiametis91/fintech-platform-kit/services/wallet-ledger/internal/settlement"
 	"github.com/jackc/pgx/v5/pgxpool"
 )
 

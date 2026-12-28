@@ -6,10 +6,10 @@ import (
 	"os"
 	"testing"
 
-	"github.com/ekiametis91/go-fintech-saas-kit/pkg/money"
-	"github.com/ekiametis91/go-fintech-saas-kit/services/wallet-ledger/internal/adapters/outbound/postgres"
-	"github.com/ekiametis91/go-fintech-saas-kit/services/wallet-ledger/internal/application/ports"
-	"github.com/ekiametis91/go-fintech-saas-kit/services/wallet-ledger/internal/domain"
+	"github.com/ekiametis91/fintech-platform-kit/pkg/money"
+	"github.com/ekiametis91/fintech-platform-kit/services/wallet-ledger/internal/adapters/outbound/postgres"
+	"github.com/ekiametis91/fintech-platform-kit/services/wallet-ledger/internal/application/ports"
+	"github.com/ekiametis91/fintech-platform-kit/services/wallet-ledger/internal/domain"
 	"github.com/google/uuid"
 	"github.com/jackc/pgx/v5/pgxpool"
 )

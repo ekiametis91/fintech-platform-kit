@@ -15,7 +15,7 @@ syntax = "proto3";
 
 package orders.v1;
 
-option go_package = "github.com/ekiametis91/go-fintech-saas-kit/services/example-orders/internal/adapters/inbound/connect/gen/orders/v1;ordersv1";
+option go_package = "github.com/ekiametis91/fintech-platform-kit/services/example-orders/internal/adapters/inbound/connect/gen/orders/v1;ordersv1";
 
 message OrderItem {
   string sku = 1;

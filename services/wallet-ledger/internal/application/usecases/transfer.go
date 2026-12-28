@@ -6,11 +6,11 @@ import (
 	"fmt"
 	"log/slog"
 
-	"github.com/ekiametis91/go-fintech-saas-kit/pkg/events"
-	"github.com/ekiametis91/go-fintech-saas-kit/pkg/money"
-	"github.com/ekiametis91/go-fintech-saas-kit/pkg/saga"
-	"github.com/ekiametis91/go-fintech-saas-kit/services/wallet-ledger/internal/application/ports"
-	"github.com/ekiametis91/go-fintech-saas-kit/services/wallet-ledger/internal/domain"
+	"github.com/ekiametis91/fintech-platform-kit/pkg/events"
+	"github.com/ekiametis91/fintech-platform-kit/pkg/money"
+	"github.com/ekiametis91/fintech-platform-kit/pkg/saga"
+	"github.com/ekiametis91/fintech-platform-kit/services/wallet-ledger/internal/application/ports"
+	"github.com/ekiametis91/fintech-platform-kit/services/wallet-ledger/internal/domain"
 	"github.com/google/uuid"
 )
 

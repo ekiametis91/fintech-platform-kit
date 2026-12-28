@@ -1,4 +1,4 @@
-module github.com/ekiametis91/go-fintech-saas-kit/pkg/resilience
+module github.com/ekiametis91/fintech-platform-kit/pkg/resilience
 
 go 1.23
 

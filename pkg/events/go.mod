@@ -1,4 +1,4 @@
-module github.com/ekiametis91/go-fintech-saas-kit/pkg/events
+module github.com/ekiametis91/fintech-platform-kit/pkg/events
 
 go 1.23
 

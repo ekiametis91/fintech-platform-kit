@@ -12,13 +12,13 @@ import (
 
 	connectrpc "connectrpc.com/connect"
 	"github.com/alicebob/miniredis/v2"
-	"github.com/ekiametis91/go-fintech-saas-kit/pkg/auth"
-	"github.com/ekiametis91/go-fintech-saas-kit/pkg/events"
-	connectadapter "github.com/ekiametis91/go-fintech-saas-kit/services/example-orders/internal/adapters/inbound/connect"
-	ordersv1 "github.com/ekiametis91/go-fintech-saas-kit/services/example-orders/internal/adapters/inbound/connect/gen/orders/v1"
-	"github.com/ekiametis91/go-fintech-saas-kit/services/example-orders/internal/adapters/inbound/connect/gen/orders/v1/ordersv1connect"
-	"github.com/ekiametis91/go-fintech-saas-kit/services/example-orders/internal/adapters/outbound/memory"
-	"github.com/ekiametis91/go-fintech-saas-kit/services/example-orders/internal/application/usecases"
+	"github.com/ekiametis91/fintech-platform-kit/pkg/auth"
+	"github.com/ekiametis91/fintech-platform-kit/pkg/events"
+	connectadapter "github.com/ekiametis91/fintech-platform-kit/services/example-orders/internal/adapters/inbound/connect"
+	ordersv1 "github.com/ekiametis91/fintech-platform-kit/services/example-orders/internal/adapters/inbound/connect/gen/orders/v1"
+	"github.com/ekiametis91/fintech-platform-kit/services/example-orders/internal/adapters/inbound/connect/gen/orders/v1/ordersv1connect"
+	"github.com/ekiametis91/fintech-platform-kit/services/example-orders/internal/adapters/outbound/memory"
+	"github.com/ekiametis91/fintech-platform-kit/services/example-orders/internal/application/usecases"
 	"github.com/redis/go-redis/v9"
 )
 

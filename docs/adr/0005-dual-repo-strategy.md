@@ -19,7 +19,7 @@ is exactly how a secret leaks.
 
 Two repositories, with a one-way dependency:
 
-- **This repo** (`go-fintech-saas-kit`, public, MIT-licensed) holds
+- **This repo** (`fintech-platform-kit`, public, MIT-licensed) holds
   only generic, reusable code: the `pkg/*` libraries, one demonstration
   service (`services/example-orders`, a deliberately fictional domain),
   Terraform modules with neutral names, and documentation. It contains

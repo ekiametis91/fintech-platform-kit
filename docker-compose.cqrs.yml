@@ -30,7 +30,7 @@ services:
       KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: CONTROLLER:PLAINTEXT,PLAINTEXT:PLAINTEXT
       KAFKA_CONTROLLER_QUORUM_VOTERS: 1@kafka:9093
       KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
-      CLUSTER_ID: go-fintech-saas-kit-dev-cluster
+      CLUSTER_ID: fintech-platform-kit-dev-cluster
 
   elasticsearch:
     image: docker.elastic.co/elasticsearch/elasticsearch:8.15.0

@@ -5,7 +5,7 @@ import (
 	"errors"
 	"testing"
 
-	"github.com/ekiametis91/go-fintech-saas-kit/pkg/money"
+	"github.com/ekiametis91/fintech-platform-kit/pkg/money"
 )
 
 func TestFakePaymentGatewayAlwaysSucceedsByDefault(t *testing.T) {

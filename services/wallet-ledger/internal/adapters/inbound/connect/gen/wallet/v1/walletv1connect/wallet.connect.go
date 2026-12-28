@@ -13,7 +13,7 @@ import (
 	connect "connectrpc.com/connect"
 	context "context"
 	errors "errors"
-	v1 "github.com/ekiametis91/go-fintech-saas-kit/services/wallet-ledger/internal/adapters/inbound/connect/gen/wallet/v1"
+	v1 "github.com/ekiametis91/fintech-platform-kit/services/wallet-ledger/internal/adapters/inbound/connect/gen/wallet/v1"
 	http "net/http"
 	strings "strings"
 )

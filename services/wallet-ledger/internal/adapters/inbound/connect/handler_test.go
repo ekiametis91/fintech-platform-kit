@@ -11,14 +11,14 @@ import (
 	"time"
 
 	connectrpc "connectrpc.com/connect"
-	"github.com/ekiametis91/go-fintech-saas-kit/pkg/auth"
-	"github.com/ekiametis91/go-fintech-saas-kit/pkg/events"
-	"github.com/ekiametis91/go-fintech-saas-kit/pkg/resilience"
-	connectadapter "github.com/ekiametis91/go-fintech-saas-kit/services/wallet-ledger/internal/adapters/inbound/connect"
-	walletv1 "github.com/ekiametis91/go-fintech-saas-kit/services/wallet-ledger/internal/adapters/inbound/connect/gen/wallet/v1"
-	"github.com/ekiametis91/go-fintech-saas-kit/services/wallet-ledger/internal/adapters/inbound/connect/gen/wallet/v1/walletv1connect"
-	"github.com/ekiametis91/go-fintech-saas-kit/services/wallet-ledger/internal/adapters/outbound/memory"
-	"github.com/ekiametis91/go-fintech-saas-kit/services/wallet-ledger/internal/application/usecases"
+	"github.com/ekiametis91/fintech-platform-kit/pkg/auth"
+	"github.com/ekiametis91/fintech-platform-kit/pkg/events"
+	"github.com/ekiametis91/fintech-platform-kit/pkg/resilience"
+	connectadapter "github.com/ekiametis91/fintech-platform-kit/services/wallet-ledger/internal/adapters/inbound/connect"
+	walletv1 "github.com/ekiametis91/fintech-platform-kit/services/wallet-ledger/internal/adapters/inbound/connect/gen/wallet/v1"
+	"github.com/ekiametis91/fintech-platform-kit/services/wallet-ledger/internal/adapters/inbound/connect/gen/wallet/v1/walletv1connect"
+	"github.com/ekiametis91/fintech-platform-kit/services/wallet-ledger/internal/adapters/outbound/memory"
+	"github.com/ekiametis91/fintech-platform-kit/services/wallet-ledger/internal/application/usecases"
 )
 
 // newTestServer wires the exact same in-memory adapters the REST

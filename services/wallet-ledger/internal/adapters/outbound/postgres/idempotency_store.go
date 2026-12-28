@@ -5,7 +5,7 @@ import (
 	"errors"
 	"fmt"
 
-	"github.com/ekiametis91/go-fintech-saas-kit/services/wallet-ledger/internal/application/ports"
+	"github.com/ekiametis91/fintech-platform-kit/services/wallet-ledger/internal/application/ports"
 	"github.com/jackc/pgx/v5/pgconn"
 )
 

@@ -1,17 +1,17 @@
-module github.com/ekiametis91/go-fintech-saas-kit/services/example-orders
+module github.com/ekiametis91/fintech-platform-kit/services/example-orders
 
 go 1.26.0
 
 require (
 	connectrpc.com/connect v1.21.1
 	github.com/alicebob/miniredis/v2 v2.33.0
-	github.com/ekiametis91/go-fintech-saas-kit/pkg/apierrors v0.0.0-00010101000000-000000000000
-	github.com/ekiametis91/go-fintech-saas-kit/pkg/auth v0.0.0
-	github.com/ekiametis91/go-fintech-saas-kit/pkg/concurrency v0.0.0
-	github.com/ekiametis91/go-fintech-saas-kit/pkg/events v0.0.0
-	github.com/ekiametis91/go-fintech-saas-kit/pkg/money v0.0.0
-	github.com/ekiametis91/go-fintech-saas-kit/pkg/observability v0.0.0
-	github.com/ekiametis91/go-fintech-saas-kit/pkg/resilience v0.0.0
+	github.com/ekiametis91/fintech-platform-kit/pkg/apierrors v0.0.0-00010101000000-000000000000
+	github.com/ekiametis91/fintech-platform-kit/pkg/auth v0.0.0
+	github.com/ekiametis91/fintech-platform-kit/pkg/concurrency v0.0.0
+	github.com/ekiametis91/fintech-platform-kit/pkg/events v0.0.0
+	github.com/ekiametis91/fintech-platform-kit/pkg/money v0.0.0
+	github.com/ekiametis91/fintech-platform-kit/pkg/observability v0.0.0
+	github.com/ekiametis91/fintech-platform-kit/pkg/resilience v0.0.0
 	github.com/go-chi/chi/v5 v5.1.0
 	github.com/google/uuid v1.6.0
 	github.com/redis/go-redis/v9 v9.7.0
@@ -30,7 +30,7 @@ require (
 	github.com/cenkalti/backoff/v4 v4.3.0 // indirect
 	github.com/cespare/xxhash/v2 v2.3.0 // indirect
 	github.com/dgryski/go-rendezvous v0.0.0-20200823014737-9f7001d12a5f // indirect
-	github.com/ekiametis91/go-fintech-saas-kit/pkg/broker/kafka v0.0.0
+	github.com/ekiametis91/fintech-platform-kit/pkg/broker/kafka v0.0.0
 	github.com/go-logr/logr v1.4.4 // indirect
 	github.com/go-logr/stdr v1.2.2 // indirect
 	github.com/golang-jwt/jwt/v5 v5.2.1 // indirect
@@ -66,13 +66,13 @@ require (
 // exactly how CI builds a single module, and exactly what a fork of this
 // kit's go.work has not yet caught up with still needs.
 replace (
-	github.com/ekiametis91/go-fintech-saas-kit/pkg/apierrors => ../../pkg/apierrors
-	github.com/ekiametis91/go-fintech-saas-kit/pkg/auth => ../../pkg/auth
-	github.com/ekiametis91/go-fintech-saas-kit/pkg/concurrency => ../../pkg/concurrency
-	github.com/ekiametis91/go-fintech-saas-kit/pkg/events => ../../pkg/events
-	github.com/ekiametis91/go-fintech-saas-kit/pkg/money => ../../pkg/money
-	github.com/ekiametis91/go-fintech-saas-kit/pkg/observability => ../../pkg/observability
-	github.com/ekiametis91/go-fintech-saas-kit/pkg/resilience => ../../pkg/resilience
+	github.com/ekiametis91/fintech-platform-kit/pkg/apierrors => ../../pkg/apierrors
+	github.com/ekiametis91/fintech-platform-kit/pkg/auth => ../../pkg/auth
+	github.com/ekiametis91/fintech-platform-kit/pkg/concurrency => ../../pkg/concurrency
+	github.com/ekiametis91/fintech-platform-kit/pkg/events => ../../pkg/events
+	github.com/ekiametis91/fintech-platform-kit/pkg/money => ../../pkg/money
+	github.com/ekiametis91/fintech-platform-kit/pkg/observability => ../../pkg/observability
+	github.com/ekiametis91/fintech-platform-kit/pkg/resilience => ../../pkg/resilience
 )
 
-replace github.com/ekiametis91/go-fintech-saas-kit/pkg/broker/kafka => ../../pkg/broker/kafka
+replace github.com/ekiametis91/fintech-platform-kit/pkg/broker/kafka => ../../pkg/broker/kafka

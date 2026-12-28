@@ -7,9 +7,9 @@ import (
 	"testing"
 
 	connectrpc "connectrpc.com/connect"
-	outboundconnect "github.com/ekiametis91/go-fintech-saas-kit/services/example-orders/internal/adapters/outbound/connect"
-	walletv1 "github.com/ekiametis91/go-fintech-saas-kit/services/example-orders/internal/adapters/outbound/connect/gen/wallet/v1"
-	"github.com/ekiametis91/go-fintech-saas-kit/services/example-orders/internal/adapters/outbound/connect/gen/wallet/v1/walletv1connect"
+	outboundconnect "github.com/ekiametis91/fintech-platform-kit/services/example-orders/internal/adapters/outbound/connect"
+	walletv1 "github.com/ekiametis91/fintech-platform-kit/services/example-orders/internal/adapters/outbound/connect/gen/wallet/v1"
+	"github.com/ekiametis91/fintech-platform-kit/services/example-orders/internal/adapters/outbound/connect/gen/wallet/v1/walletv1connect"
 )
 
 // fakeWalletService is a real ConnectRPC server — a real wire call

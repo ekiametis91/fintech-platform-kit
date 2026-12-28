@@ -5,7 +5,7 @@ import (
 	"errors"
 
 	connectrpc "connectrpc.com/connect"
-	"github.com/ekiametis91/go-fintech-saas-kit/pkg/auth"
+	"github.com/ekiametis91/fintech-platform-kit/pkg/auth"
 )
 
 // AuthInterceptor requires a valid bearer token for every procedure

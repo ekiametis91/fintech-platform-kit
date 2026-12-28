@@ -8,14 +8,14 @@ import (
 	"testing"
 	"time"
 
-	"github.com/ekiametis91/go-fintech-saas-kit/pkg/events"
-	"github.com/ekiametis91/go-fintech-saas-kit/pkg/money"
-	"github.com/ekiametis91/go-fintech-saas-kit/pkg/resilience"
-	"github.com/ekiametis91/go-fintech-saas-kit/services/wallet-ledger/internal/adapters/outbound/memory"
-	"github.com/ekiametis91/go-fintech-saas-kit/services/wallet-ledger/internal/application/ports"
-	"github.com/ekiametis91/go-fintech-saas-kit/services/wallet-ledger/internal/application/usecases"
-	"github.com/ekiametis91/go-fintech-saas-kit/services/wallet-ledger/internal/domain"
-	"github.com/ekiametis91/go-fintech-saas-kit/services/wallet-ledger/internal/settlement"
+	"github.com/ekiametis91/fintech-platform-kit/pkg/events"
+	"github.com/ekiametis91/fintech-platform-kit/pkg/money"
+	"github.com/ekiametis91/fintech-platform-kit/pkg/resilience"
+	"github.com/ekiametis91/fintech-platform-kit/services/wallet-ledger/internal/adapters/outbound/memory"
+	"github.com/ekiametis91/fintech-platform-kit/services/wallet-ledger/internal/application/ports"
+	"github.com/ekiametis91/fintech-platform-kit/services/wallet-ledger/internal/application/usecases"
+	"github.com/ekiametis91/fintech-platform-kit/services/wallet-ledger/internal/domain"
+	"github.com/ekiametis91/fintech-platform-kit/services/wallet-ledger/internal/settlement"
 	"github.com/google/uuid"
 )
 

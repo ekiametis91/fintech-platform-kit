@@ -4,7 +4,7 @@ import (
 	"context"
 	"log/slog"
 
-	"github.com/ekiametis91/go-fintech-saas-kit/pkg/events"
+	"github.com/ekiametis91/fintech-platform-kit/pkg/events"
 )
 
 var _ events.Publisher = (*LoggingPublisher)(nil)

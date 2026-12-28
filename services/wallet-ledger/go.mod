@@ -1,16 +1,16 @@
-module github.com/ekiametis91/go-fintech-saas-kit/services/wallet-ledger
+module github.com/ekiametis91/fintech-platform-kit/services/wallet-ledger
 
 go 1.26.0
 
 require (
 	connectrpc.com/connect v1.21.1
-	github.com/ekiametis91/go-fintech-saas-kit/pkg/apierrors v0.0.0-00010101000000-000000000000
-	github.com/ekiametis91/go-fintech-saas-kit/pkg/auth v0.0.0-00010101000000-000000000000
-	github.com/ekiametis91/go-fintech-saas-kit/pkg/events v0.0.0
-	github.com/ekiametis91/go-fintech-saas-kit/pkg/money v0.0.0
-	github.com/ekiametis91/go-fintech-saas-kit/pkg/observability v0.0.0-00010101000000-000000000000
-	github.com/ekiametis91/go-fintech-saas-kit/pkg/resilience v0.0.0-00010101000000-000000000000
-	github.com/ekiametis91/go-fintech-saas-kit/pkg/saga v0.0.0-00010101000000-000000000000
+	github.com/ekiametis91/fintech-platform-kit/pkg/apierrors v0.0.0-00010101000000-000000000000
+	github.com/ekiametis91/fintech-platform-kit/pkg/auth v0.0.0-00010101000000-000000000000
+	github.com/ekiametis91/fintech-platform-kit/pkg/events v0.0.0
+	github.com/ekiametis91/fintech-platform-kit/pkg/money v0.0.0
+	github.com/ekiametis91/fintech-platform-kit/pkg/observability v0.0.0-00010101000000-000000000000
+	github.com/ekiametis91/fintech-platform-kit/pkg/resilience v0.0.0-00010101000000-000000000000
+	github.com/ekiametis91/fintech-platform-kit/pkg/saga v0.0.0-00010101000000-000000000000
 	github.com/google/uuid v1.6.0
 	google.golang.org/protobuf v1.36.11
 )
@@ -47,25 +47,25 @@ require (
 )
 
 require (
-	github.com/ekiametis91/go-fintech-saas-kit/pkg/broker/kafka v0.0.0
+	github.com/ekiametis91/fintech-platform-kit/pkg/broker/kafka v0.0.0
 	github.com/go-chi/chi/v5 v5.1.0
 	github.com/jackc/pgx/v5 v5.14.1
 	github.com/shopspring/decimal v1.4.0 // indirect
 	github.com/sony/gobreaker/v2 v2.0.0 // indirect
 )
 
-replace github.com/ekiametis91/go-fintech-saas-kit/pkg/money => ../../pkg/money
+replace github.com/ekiametis91/fintech-platform-kit/pkg/money => ../../pkg/money
 
-replace github.com/ekiametis91/go-fintech-saas-kit/pkg/events => ../../pkg/events
+replace github.com/ekiametis91/fintech-platform-kit/pkg/events => ../../pkg/events
 
-replace github.com/ekiametis91/go-fintech-saas-kit/pkg/saga => ../../pkg/saga
+replace github.com/ekiametis91/fintech-platform-kit/pkg/saga => ../../pkg/saga
 
-replace github.com/ekiametis91/go-fintech-saas-kit/pkg/resilience => ../../pkg/resilience
+replace github.com/ekiametis91/fintech-platform-kit/pkg/resilience => ../../pkg/resilience
 
-replace github.com/ekiametis91/go-fintech-saas-kit/pkg/observability => ../../pkg/observability
+replace github.com/ekiametis91/fintech-platform-kit/pkg/observability => ../../pkg/observability
 
-replace github.com/ekiametis91/go-fintech-saas-kit/pkg/apierrors => ../../pkg/apierrors
+replace github.com/ekiametis91/fintech-platform-kit/pkg/apierrors => ../../pkg/apierrors
 
-replace github.com/ekiametis91/go-fintech-saas-kit/pkg/auth => ../../pkg/auth
+replace github.com/ekiametis91/fintech-platform-kit/pkg/auth => ../../pkg/auth
 
-replace github.com/ekiametis91/go-fintech-saas-kit/pkg/broker/kafka => ../../pkg/broker/kafka
+replace github.com/ekiametis91/fintech-platform-kit/pkg/broker/kafka => ../../pkg/broker/kafka

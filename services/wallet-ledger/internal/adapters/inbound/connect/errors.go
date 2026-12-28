@@ -2,8 +2,8 @@ package connect
 
 import (
 	connectrpc "connectrpc.com/connect"
-	"github.com/ekiametis91/go-fintech-saas-kit/pkg/apierrors"
-	commonv1 "github.com/ekiametis91/go-fintech-saas-kit/services/wallet-ledger/internal/adapters/inbound/connect/gen/common/v1"
+	"github.com/ekiametis91/fintech-platform-kit/pkg/apierrors"
+	commonv1 "github.com/ekiametis91/fintech-platform-kit/services/wallet-ledger/internal/adapters/inbound/connect/gen/common/v1"
 )
 
 // toConnectError mirrors example-orders' own helper of the same name

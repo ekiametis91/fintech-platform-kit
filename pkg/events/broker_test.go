@@ -7,7 +7,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/ekiametis91/go-fintech-saas-kit/pkg/events"
+	"github.com/ekiametis91/fintech-platform-kit/pkg/events"
 )
 
 func TestInMemoryBrokerPublishDeliversToSubscriber(t *testing.T) {

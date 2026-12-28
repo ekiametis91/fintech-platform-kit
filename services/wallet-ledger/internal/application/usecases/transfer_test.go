@@ -5,11 +5,11 @@ import (
 	"errors"
 	"testing"
 
-	"github.com/ekiametis91/go-fintech-saas-kit/pkg/events"
-	"github.com/ekiametis91/go-fintech-saas-kit/pkg/money"
-	"github.com/ekiametis91/go-fintech-saas-kit/services/wallet-ledger/internal/adapters/outbound/memory"
-	"github.com/ekiametis91/go-fintech-saas-kit/services/wallet-ledger/internal/application/ports"
-	"github.com/ekiametis91/go-fintech-saas-kit/services/wallet-ledger/internal/application/usecases"
+	"github.com/ekiametis91/fintech-platform-kit/pkg/events"
+	"github.com/ekiametis91/fintech-platform-kit/pkg/money"
+	"github.com/ekiametis91/fintech-platform-kit/services/wallet-ledger/internal/adapters/outbound/memory"
+	"github.com/ekiametis91/fintech-platform-kit/services/wallet-ledger/internal/application/ports"
+	"github.com/ekiametis91/fintech-platform-kit/services/wallet-ledger/internal/application/usecases"
 	"github.com/google/uuid"
 )
 

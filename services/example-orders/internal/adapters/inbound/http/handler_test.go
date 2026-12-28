@@ -11,10 +11,10 @@ import (
 	"time"
 
 	"github.com/alicebob/miniredis/v2"
-	"github.com/ekiametis91/go-fintech-saas-kit/pkg/auth"
-	"github.com/ekiametis91/go-fintech-saas-kit/pkg/events"
-	"github.com/ekiametis91/go-fintech-saas-kit/services/example-orders/internal/adapters/outbound/memory"
-	"github.com/ekiametis91/go-fintech-saas-kit/services/example-orders/internal/application/usecases"
+	"github.com/ekiametis91/fintech-platform-kit/pkg/auth"
+	"github.com/ekiametis91/fintech-platform-kit/pkg/events"
+	"github.com/ekiametis91/fintech-platform-kit/services/example-orders/internal/adapters/outbound/memory"
+	"github.com/ekiametis91/fintech-platform-kit/services/example-orders/internal/application/usecases"
 	"github.com/go-chi/chi/v5"
 	"github.com/redis/go-redis/v9"
 )

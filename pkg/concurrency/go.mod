@@ -1,4 +1,4 @@
-module github.com/ekiametis91/go-fintech-saas-kit/pkg/concurrency
+module github.com/ekiametis91/fintech-platform-kit/pkg/concurrency
 
 go 1.23
 

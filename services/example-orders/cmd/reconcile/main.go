@@ -12,12 +12,12 @@ import (
 	"os"
 	"time"
 
-	"github.com/ekiametis91/go-fintech-saas-kit/pkg/auth"
-	"github.com/ekiametis91/go-fintech-saas-kit/pkg/observability"
-	outboundconnect "github.com/ekiametis91/go-fintech-saas-kit/services/example-orders/internal/adapters/outbound/connect"
-	"github.com/ekiametis91/go-fintech-saas-kit/services/example-orders/internal/adapters/outbound/postgres"
-	"github.com/ekiametis91/go-fintech-saas-kit/services/example-orders/internal/application/usecases"
-	"github.com/ekiametis91/go-fintech-saas-kit/services/example-orders/internal/reconcile"
+	"github.com/ekiametis91/fintech-platform-kit/pkg/auth"
+	"github.com/ekiametis91/fintech-platform-kit/pkg/observability"
+	outboundconnect "github.com/ekiametis91/fintech-platform-kit/services/example-orders/internal/adapters/outbound/connect"
+	"github.com/ekiametis91/fintech-platform-kit/services/example-orders/internal/adapters/outbound/postgres"
+	"github.com/ekiametis91/fintech-platform-kit/services/example-orders/internal/application/usecases"
+	"github.com/ekiametis91/fintech-platform-kit/services/example-orders/internal/reconcile"
 	"github.com/jackc/pgx/v5/pgxpool"
 )
 

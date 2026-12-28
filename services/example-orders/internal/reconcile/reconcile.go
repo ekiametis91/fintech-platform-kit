@@ -17,8 +17,8 @@ import (
 	"log/slog"
 	"time"
 
-	"github.com/ekiametis91/go-fintech-saas-kit/services/example-orders/internal/application/ports"
-	"github.com/ekiametis91/go-fintech-saas-kit/services/example-orders/internal/application/usecases"
+	"github.com/ekiametis91/fintech-platform-kit/services/example-orders/internal/application/ports"
+	"github.com/ekiametis91/fintech-platform-kit/services/example-orders/internal/application/usecases"
 )
 
 // Reconciler resolves orders a normal Kafka-driven settlement should

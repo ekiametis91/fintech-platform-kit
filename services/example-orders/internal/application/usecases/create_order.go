@@ -10,12 +10,12 @@ import (
 	"log/slog"
 	"time"
 
-	"github.com/ekiametis91/go-fintech-saas-kit/pkg/concurrency/redislock"
-	"github.com/ekiametis91/go-fintech-saas-kit/pkg/events"
-	"github.com/ekiametis91/go-fintech-saas-kit/pkg/observability"
-	"github.com/ekiametis91/go-fintech-saas-kit/pkg/resilience"
-	"github.com/ekiametis91/go-fintech-saas-kit/services/example-orders/internal/application/ports"
-	"github.com/ekiametis91/go-fintech-saas-kit/services/example-orders/internal/domain"
+	"github.com/ekiametis91/fintech-platform-kit/pkg/concurrency/redislock"
+	"github.com/ekiametis91/fintech-platform-kit/pkg/events"
+	"github.com/ekiametis91/fintech-platform-kit/pkg/observability"
+	"github.com/ekiametis91/fintech-platform-kit/pkg/resilience"
+	"github.com/ekiametis91/fintech-platform-kit/services/example-orders/internal/application/ports"
+	"github.com/ekiametis91/fintech-platform-kit/services/example-orders/internal/domain"
 	"github.com/redis/go-redis/v9"
 )
 

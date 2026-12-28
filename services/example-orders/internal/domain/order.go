@@ -8,7 +8,7 @@ import (
 	"errors"
 	"time"
 
-	"github.com/ekiametis91/go-fintech-saas-kit/pkg/money"
+	"github.com/ekiametis91/fintech-platform-kit/pkg/money"
 	"github.com/google/uuid"
 	"github.com/shopspring/decimal"
 )

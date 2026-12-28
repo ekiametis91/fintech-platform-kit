@@ -13,13 +13,13 @@ import (
 	"log/slog"
 
 	connectrpc "connectrpc.com/connect"
-	"github.com/ekiametis91/go-fintech-saas-kit/pkg/apierrors"
-	"github.com/ekiametis91/go-fintech-saas-kit/pkg/money"
-	ordersv1 "github.com/ekiametis91/go-fintech-saas-kit/services/example-orders/internal/adapters/inbound/connect/gen/orders/v1"
-	"github.com/ekiametis91/go-fintech-saas-kit/services/example-orders/internal/adapters/inbound/connect/gen/orders/v1/ordersv1connect"
-	"github.com/ekiametis91/go-fintech-saas-kit/services/example-orders/internal/application/ports"
-	"github.com/ekiametis91/go-fintech-saas-kit/services/example-orders/internal/application/usecases"
-	"github.com/ekiametis91/go-fintech-saas-kit/services/example-orders/internal/domain"
+	"github.com/ekiametis91/fintech-platform-kit/pkg/apierrors"
+	"github.com/ekiametis91/fintech-platform-kit/pkg/money"
+	ordersv1 "github.com/ekiametis91/fintech-platform-kit/services/example-orders/internal/adapters/inbound/connect/gen/orders/v1"
+	"github.com/ekiametis91/fintech-platform-kit/services/example-orders/internal/adapters/inbound/connect/gen/orders/v1/ordersv1connect"
+	"github.com/ekiametis91/fintech-platform-kit/services/example-orders/internal/application/ports"
+	"github.com/ekiametis91/fintech-platform-kit/services/example-orders/internal/application/usecases"
+	"github.com/ekiametis91/fintech-platform-kit/services/example-orders/internal/domain"
 	"github.com/google/uuid"
 )
 

@@ -11,9 +11,9 @@ import (
 	"fmt"
 
 	connectrpc "connectrpc.com/connect"
-	walletv1 "github.com/ekiametis91/go-fintech-saas-kit/services/example-orders/internal/adapters/outbound/connect/gen/wallet/v1"
-	"github.com/ekiametis91/go-fintech-saas-kit/services/example-orders/internal/adapters/outbound/connect/gen/wallet/v1/walletv1connect"
-	"github.com/ekiametis91/go-fintech-saas-kit/services/example-orders/internal/application/ports"
+	walletv1 "github.com/ekiametis91/fintech-platform-kit/services/example-orders/internal/adapters/outbound/connect/gen/wallet/v1"
+	"github.com/ekiametis91/fintech-platform-kit/services/example-orders/internal/adapters/outbound/connect/gen/wallet/v1/walletv1connect"
+	"github.com/ekiametis91/fintech-platform-kit/services/example-orders/internal/application/ports"
 )
 
 var _ ports.WalletSettlementClient = (*WalletClient)(nil)

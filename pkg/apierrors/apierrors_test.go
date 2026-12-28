@@ -7,7 +7,7 @@ import (
 	"net/http/httptest"
 	"testing"
 
-	"github.com/ekiametis91/go-fintech-saas-kit/pkg/apierrors"
+	"github.com/ekiametis91/fintech-platform-kit/pkg/apierrors"
 )
 
 func TestKindMapsToHTTPStatus(t *testing.T) {

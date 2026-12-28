@@ -1,4 +1,4 @@
-module github.com/ekiametis91/go-fintech-saas-kit/pkg/observability
+module github.com/ekiametis91/fintech-platform-kit/pkg/observability
 
 go 1.26.0
 

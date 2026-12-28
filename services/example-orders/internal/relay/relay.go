@@ -13,7 +13,7 @@ import (
 	"log/slog"
 	"time"
 
-	"github.com/ekiametis91/go-fintech-saas-kit/pkg/events"
+	"github.com/ekiametis91/fintech-platform-kit/pkg/events"
 	"github.com/google/uuid"
 )
 

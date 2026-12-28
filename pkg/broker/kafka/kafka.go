@@ -13,7 +13,7 @@ import (
 	"context"
 	"fmt"
 
-	"github.com/ekiametis91/go-fintech-saas-kit/pkg/events"
+	"github.com/ekiametis91/fintech-platform-kit/pkg/events"
 	"github.com/google/uuid"
 	kafkago "github.com/segmentio/kafka-go"
 )

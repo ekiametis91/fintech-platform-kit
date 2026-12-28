@@ -18,7 +18,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/ekiametis91/go-fintech-saas-kit/services/wallet-ledger/internal/application/ports"
+	"github.com/ekiametis91/fintech-platform-kit/services/wallet-ledger/internal/application/ports"
 	"github.com/google/uuid"
 )
 

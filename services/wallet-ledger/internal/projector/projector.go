@@ -16,9 +16,9 @@ import (
 	"fmt"
 	"log/slog"
 
-	"github.com/ekiametis91/go-fintech-saas-kit/pkg/events"
-	"github.com/ekiametis91/go-fintech-saas-kit/services/wallet-ledger/internal/application/ports"
-	"github.com/ekiametis91/go-fintech-saas-kit/services/wallet-ledger/internal/domain"
+	"github.com/ekiametis91/fintech-platform-kit/pkg/events"
+	"github.com/ekiametis91/fintech-platform-kit/services/wallet-ledger/internal/application/ports"
+	"github.com/ekiametis91/fintech-platform-kit/services/wallet-ledger/internal/domain"
 )
 
 // ConsumerName identifies this projector in events.InboxStore's

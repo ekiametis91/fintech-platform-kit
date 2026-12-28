@@ -9,13 +9,13 @@ import (
 	"log/slog"
 
 	connectrpc "connectrpc.com/connect"
-	"github.com/ekiametis91/go-fintech-saas-kit/pkg/apierrors"
-	"github.com/ekiametis91/go-fintech-saas-kit/pkg/money"
-	walletv1 "github.com/ekiametis91/go-fintech-saas-kit/services/wallet-ledger/internal/adapters/inbound/connect/gen/wallet/v1"
-	"github.com/ekiametis91/go-fintech-saas-kit/services/wallet-ledger/internal/adapters/inbound/connect/gen/wallet/v1/walletv1connect"
-	"github.com/ekiametis91/go-fintech-saas-kit/services/wallet-ledger/internal/application/ports"
-	"github.com/ekiametis91/go-fintech-saas-kit/services/wallet-ledger/internal/application/usecases"
-	"github.com/ekiametis91/go-fintech-saas-kit/services/wallet-ledger/internal/domain"
+	"github.com/ekiametis91/fintech-platform-kit/pkg/apierrors"
+	"github.com/ekiametis91/fintech-platform-kit/pkg/money"
+	walletv1 "github.com/ekiametis91/fintech-platform-kit/services/wallet-ledger/internal/adapters/inbound/connect/gen/wallet/v1"
+	"github.com/ekiametis91/fintech-platform-kit/services/wallet-ledger/internal/adapters/inbound/connect/gen/wallet/v1/walletv1connect"
+	"github.com/ekiametis91/fintech-platform-kit/services/wallet-ledger/internal/application/ports"
+	"github.com/ekiametis91/fintech-platform-kit/services/wallet-ledger/internal/application/usecases"
+	"github.com/ekiametis91/fintech-platform-kit/services/wallet-ledger/internal/domain"
 	"github.com/google/uuid"
 )
 
