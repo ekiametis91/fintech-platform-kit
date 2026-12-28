@@ -88,6 +88,51 @@ jobs:
           make proto-go
           git diff --exit-code -- '**/connect/gen/**' || (echo "proto/*.proto changed without running 'make proto-go' — commit the regenerated code." && exit 1)
 
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+          cache-dependency-path: web/pnpm-lock.yaml
+
+      - name: install web/ dependencies
+        run: cd web && pnpm install --frozen-lockfile
+
+      - name: generated TypeScript client is up to date
+        run: |
+          make proto-ts
+          git diff --exit-code -- 'web/apps/bff/src/gen/**' || (echo "proto/*.proto changed without running 'make proto-ts' — commit the regenerated code." && exit 1)
+
+  web:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+          cache-dependency-path: web/pnpm-lock.yaml
+
+      - name: install
+        run: cd web && pnpm install --frozen-lockfile
+
+      - name: typecheck
+        run: cd web && pnpm run typecheck
+
+      - name: test
+        run: cd web && pnpm run test
+
+      - name: build
+        run: cd web && pnpm run build
+
   terraform:
     runs-on: ubuntu-latest
     steps:

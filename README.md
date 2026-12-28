@@ -97,6 +97,11 @@ docker-compose.cqrs.yml  Adds Kafka + Elasticsearch + wallet-ledger's
                          processes behind ADR 0011's cross-service
                          checkout, on top of the file above.
 
+web/                pnpm + Turborepo monorepo: apps/bff (Apollo Server
+                     over ConnectRPC, ADR 0012), apps/web (the React
+                     frontend), packages/graphql-schema (the one
+                     schema.graphql both depend on). ADR 0013.
+
 .github/workflows/  CI: lint, test, build, security scan.
 docs/adr/           Why each decision was made, including the one you'll
                      disagree with.
@@ -122,6 +127,7 @@ removable piece documents exactly what to delete in its own README's
 - No ConnectRPC, REST only → `proto/README.md`.
 - No managed search cluster in a given environment → leave `var.enable_search_index` at its default `false` (nothing to delete; it was never provisioned).
 - No cross-service checkout choreography, keep everything else (Kafka, CQRS, the second service) → ADR 0011's own "Removing this" section.
+- No frontend/BFF at all, Go services only → delete `web/`; nothing in `services/` or `pkg/` imports from it.
 
 ## Architecture (`services/example-orders`)
 
@@ -318,6 +324,28 @@ cd pkg/money && GOWORK=off go test ./...
 cd services/example-orders && GOWORK=off go test ./...
 ```
 
+## Frontend and BFF (`web/`)
+
+```sh
+cd web && pnpm install
+pnpm --filter @fintech-kit/bff dev    # Apollo Server on :4000, needs both Go APIs up
+pnpm --filter @fintech-kit/web dev    # Vite on :5173, mocked by default — no BFF needed
+```
+
+`web/` is its own pnpm + Turborepo monorepo, separate from the Go
+`go.work` above: `apps/bff` (Node/TypeScript, Apollo Server, resolvers
+over `@connectrpc/connect-node` clients generated straight from
+`proto/`), `apps/web` (the React frontend), and
+`packages/graphql-schema` (`schema.graphql` — the one contract both
+depend on). The schema was written and committed before either app had
+a single resolver or screen, specifically so they could be built in
+decoupled sequence: `apps/bff`'s resolvers against the real Go
+services, `apps/web`'s screens against an MSW mock implementing the
+same schema — see ADR 0012 and ADR 0013 for why, and each app's own
+README for how to run it. `make proto-ts` regenerates the BFF's
+TypeScript client after a `.proto` change, the same way `make proto-go`
+does for the Go side.
+
 ## "It builds and the tests pass" is not "the distributed system works"
 
 Every unit test in this kit — including the ones for Kafka-consuming
@@ -355,6 +383,8 @@ process boundary this kit's in-memory fakes can't reproduce.
 - [0009 — Saga compensation on an append-only ledger is a reversal, never a mutation](docs/adr/0009-saga-compensation-is-reversal-not-mutation.md)
 - [0010 — Protobuf + ConnectRPC as the internal synchronous transport, alongside REST — and a BFF speaking GraphQL at the edge](docs/adr/0010-connectrpc-protobuf-internal-sync.md)
 - [0011 — A cross-service checkout — wallet-paid orders, settled asynchronously via Kafka choreography](docs/adr/0011-cross-service-checkout-choreography.md)
+- [0012 — BFF package layout — schema-first contract, DataLoader over ConnectRPC](docs/adr/0012-bff-schema-first-dataloader.md)
+- [0013 — One pnpm + Turborepo monorepo for web/, mocked against the schema until the BFF is real](docs/adr/0013-frontend-monorepo-schema-mocking.md)
 
 ## What's deliberately not here
 
