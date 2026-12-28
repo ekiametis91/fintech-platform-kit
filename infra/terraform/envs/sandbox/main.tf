@@ -87,6 +87,21 @@ module "event_bus" {
   tags = local.tags
 }
 
+module "search_index" {
+  count  = var.enable_search_index ? 1 : 0
+  source = "../../modules/search-index"
+
+  name                       = "${local.name}-search"
+  vpc_id                     = var.vpc_id
+  subnet_ids                 = var.subnet_ids
+  allowed_security_group_ids = [module.compute_cluster.instance_security_group_id]
+  instance_type              = "t3.small.search"
+  instance_count             = 1
+  volume_size_gb             = 10
+
+  tags = local.tags
+}
+
 module "compute_cluster" {
   source = "../../modules/compute-cluster"
 

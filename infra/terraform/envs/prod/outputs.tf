@@ -25,3 +25,8 @@ output "event_bus_name" {
 output "artifacts_bucket" {
   value = module.object_storage.bucket_id
 }
+
+output "search_index_endpoint" {
+  description = "Empty unless var.enable_search_index is true."
+  value       = var.enable_search_index ? module.search_index[0].endpoint : ""
+}

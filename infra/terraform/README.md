@@ -31,6 +31,10 @@ modules/
   edge-waf/          WAFv2 — a documented alternative to this kit's
                       actual edge WAF (Cloudflare), not used by
                       default.
+  search-index/      OpenSearch — wallet-ledger's CQRS read side.
+                      Opt-in even where instantiated: envs/sandbox and
+                      envs/prod only create it when
+                      var.enable_search_index is true. ADR 0006/0008.
 ```
 
 Every module takes `tags` and returns outputs an environment wires

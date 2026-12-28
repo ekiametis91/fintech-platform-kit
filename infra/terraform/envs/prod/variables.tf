@@ -77,3 +77,20 @@ variable "tags" {
   type        = map(string)
   default     = {}
 }
+
+variable "enable_search_index" {
+  description = "Create the search-index module (OpenSearch) for wallet-ledger's CQRS read side. Off by default — see modules/search-index's own README and ADR 0006."
+  type        = bool
+  default     = false
+}
+
+variable "search_index_instance_type" {
+  type    = string
+  default = "t3.medium.search"
+}
+
+variable "search_index_instance_count" {
+  description = "2+ enables zone awareness — see modules/search-index's own main.tf."
+  type        = number
+  default     = 2
+}

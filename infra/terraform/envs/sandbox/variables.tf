@@ -29,3 +29,9 @@ variable "tags" {
   type        = map(string)
   default     = {}
 }
+
+variable "enable_search_index" {
+  description = "Create the search-index module (OpenSearch) for wallet-ledger's CQRS read side. Off by default — see modules/search-index's own README and ADR 0006."
+  type        = bool
+  default     = false
+}
