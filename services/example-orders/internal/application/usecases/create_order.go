@@ -19,24 +19,18 @@ import (
 	"github.com/redis/go-redis/v9"
 )
 
-// orderCreatedPayload is the OrderCreated event's wire shape — cents and
-// an ISO currency code, never money.Money itself (which has no JSON
-// encoding by design: a wire payload should be an explicit, versioned
-// shape, not a serialization of an internal type).
-type orderCreatedPayload struct {
-	OrderID    string `json:"order_id"`
-	CustomerID string `json:"customer_id"`
-	TotalCents int64  `json:"total_cents"`
-	Currency   string `json:"currency"`
-	Status     string `json:"status"`
-}
-
 // CreateOrderUseCase creates an order, charges it through PaymentGateway
 // (wrapped in a retry), and persists the order together with its
 // OrderCreated outbox event in one transaction. A Redis lock keyed by the
 // caller-supplied idempotency key makes a retried HTTP request (the
 // client's own retry, a double-click, a proxy replay) collapse onto a
 // single execution instead of creating two orders.
+//
+// The outbox event(s) it writes are never hand-built here: Order
+// itself records what happened (domain.OrderCreated,
+// domain.OrderConfirmed/domain.OrderFailed) as it happens, and persist
+// only translates those into events.Envelope — the use case moves
+// events from the domain to the outbox, it does not invent them.
 type CreateOrderUseCase struct {
 	repo    ports.OrderRepository
 	outbox  events.OutboxWriter
@@ -66,7 +60,9 @@ func NewCreateOrderUseCase(
 	}
 }
 
-// Execute runs the use case under an idempotency lock on idempotencyKey.
+// Execute runs the use case under an idempotency lock on idempotencyKey,
+// charging through PaymentGateway and persisting the order together
+// with its outbox event(s) in one transaction.
 func (uc *CreateOrderUseCase) Execute(ctx context.Context, idempotencyKey, customerID string, items []domain.LineItem) (*domain.Order, error) {
 	lockKey := "order:create:" + idempotencyKey
 
@@ -87,7 +83,7 @@ func (uc *CreateOrderUseCase) Execute(ctx context.Context, idempotencyKey, custo
 			return err
 		}
 
-		if err := uc.persist(ctx, order); err != nil {
+		if err := persistOrder(ctx, uc.repo, uc.outbox, order); err != nil {
 			return fmt.Errorf("persist order: %w", err)
 		}
 
@@ -111,23 +107,49 @@ func (uc *CreateOrderUseCase) charge(ctx context.Context, order *domain.Order) e
 	return err
 }
 
-func (uc *CreateOrderUseCase) persist(ctx context.Context, order *domain.Order) error {
-	payload, err := json.Marshal(orderCreatedPayload{
-		OrderID:    order.ID.String(),
-		CustomerID: order.CustomerID,
-		TotalCents: order.Total.Cents(),
-		Currency:   string(order.Total.Currency()),
-		Status:     string(order.Status),
-	})
+// persistOrder saves order and writes every domain event it has
+// recorded to the outbox, in one transaction. It is a free function,
+// not a method, because SettleOrderUseCase needs the exact same
+// sequence (translate recorded events, clear them, save + write
+// atomically) for a different trigger — an async settlement event,
+// not a synchronous HTTP request — over the same ports.OrderRepository
+// and events.OutboxWriter. Nothing use-case-specific lives here.
+func persistOrder(ctx context.Context, repo ports.OrderRepository, outbox events.OutboxWriter, order *domain.Order) error {
+	envelopes, err := toEnvelopes(order)
 	if err != nil {
-		return fmt.Errorf("marshal OrderCreated payload: %w", err)
+		return fmt.Errorf("translate domain events: %w", err)
 	}
-	event := events.NewEnvelope("OrderCreated", payload, "Order", order.ID.String())
+	order.ClearEvents()
 
-	return uc.repo.WithTransaction(ctx, func(ctx context.Context, tx any) error {
-		if err := uc.repo.Save(ctx, tx, order); err != nil {
+	return repo.WithTransaction(ctx, func(ctx context.Context, tx any) error {
+		if err := repo.Save(ctx, tx, order); err != nil {
 			return err
 		}
-		return uc.outbox.Write(ctx, tx, event)
+		for _, envelope := range envelopes {
+			if err := outbox.Write(ctx, tx, envelope); err != nil {
+				return err
+			}
+		}
+		return nil
 	})
+}
+
+// toEnvelopes translates every domain event order recorded into a
+// pkg/events.Envelope — the one place this service's domain events
+// cross into the outbox's wire format. A domain event's exported
+// fields are already the wire shape (see domain/events.go); this
+// function's whole job is calling json.Marshal and nothing more.
+func toEnvelopes(order *domain.Order) ([]events.Envelope, error) {
+	domainEvents := order.Events()
+	envelopes := make([]events.Envelope, 0, len(domainEvents))
+
+	for _, event := range domainEvents {
+		payload, err := json.Marshal(event)
+		if err != nil {
+			return nil, fmt.Errorf("marshal %s: %w", event.EventType(), err)
+		}
+		envelopes = append(envelopes, events.NewEnvelope(event.EventType(), payload, "Order", order.ID.String()))
+	}
+
+	return envelopes, nil
 }

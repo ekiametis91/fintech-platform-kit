@@ -53,12 +53,20 @@ func TestCreateOrderSucceedsAndWritesOutboxEvent(t *testing.T) {
 		t.Fatalf("saved Status = %q, want confirmed", saved.Status)
 	}
 
+	// Two domain events recorded in this one Execute call — OrderCreated
+	// (from domain.NewOrder) and OrderConfirmed (from order.Confirm) —
+	// both translated into outbox envelopes by the same persist() call,
+	// proving toEnvelopes carries every recorded event, not just one.
 	unpublished, err := outbox.FetchUnpublished(ctx, 0)
 	if err != nil {
 		t.Fatalf("FetchUnpublished() error = %v", err)
 	}
-	if len(unpublished) != 1 || unpublished[0].Type != "OrderCreated" {
-		t.Fatalf("outbox events = %+v, want exactly one OrderCreated", unpublished)
+	if len(unpublished) != 2 {
+		t.Fatalf("outbox events = %+v, want exactly 2 (OrderCreated + OrderConfirmed)", unpublished)
+	}
+	gotTypes := map[string]bool{unpublished[0].Type: true, unpublished[1].Type: true}
+	if !gotTypes["OrderCreated"] || !gotTypes["OrderConfirmed"] {
+		t.Fatalf("outbox event types = %v, want OrderCreated and OrderConfirmed", gotTypes)
 	}
 }
 

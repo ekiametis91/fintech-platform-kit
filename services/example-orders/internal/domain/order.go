@@ -46,6 +46,13 @@ func (l LineItem) Subtotal() money.Money {
 // total derived from them (never passed in independently, so it can
 // never drift from the items it is supposed to summarize), and a
 // lifecycle status.
+//
+// Order also records its own domain events (events field, unexported):
+// every state change that the rest of the system should hear about —
+// NewOrder, Confirm, Fail — appends one via recordEvent. A caller reads
+// them back with Events() and clears them with ClearEvents() once
+// they've been handed to the outbox; the aggregate itself never
+// publishes anything; it only remembers what happened.
 type Order struct {
 	ID         uuid.UUID
 	CustomerID string
@@ -53,6 +60,26 @@ type Order struct {
 	Total      money.Money
 	Status     Status
 	CreatedAt  time.Time
+
+	events []DomainEvent
+}
+
+// Events returns every domain event recorded since the last
+// ClearEvents call (or since construction, if never called).
+func (o *Order) Events() []DomainEvent {
+	return o.events
+}
+
+// ClearEvents discards every recorded event — call this once they've
+// been durably handed off (e.g. written to the outbox in the same
+// transaction as the order itself), so persisting and reloading this
+// same Order later never replays them.
+func (o *Order) ClearEvents() {
+	o.events = nil
+}
+
+func (o *Order) recordEvent(e DomainEvent) {
+	o.events = append(o.events, e)
 }
 
 // NewOrder builds a Pending order from customerID and items, computing
@@ -74,14 +101,22 @@ func NewOrder(customerID string, items []LineItem) (*Order, error) {
 		total = sum
 	}
 
-	return &Order{
+	order := &Order{
 		ID:         uuid.New(),
 		CustomerID: customerID,
 		Items:      items,
 		Total:      total,
 		Status:     StatusPending,
 		CreatedAt:  time.Now().UTC(),
-	}, nil
+	}
+	order.recordEvent(OrderCreated{
+		OrderID:    order.ID,
+		CustomerID: order.CustomerID,
+		TotalCents: order.Total.Cents(),
+		Currency:   string(order.Total.Currency()),
+		OccurredAt: order.CreatedAt,
+	})
+	return order, nil
 }
 
 // Confirm transitions a Pending order to Confirmed. It is an error to
@@ -94,6 +129,7 @@ func (o *Order) Confirm() error {
 		return statusTransitionError(o.Status, StatusConfirmed)
 	}
 	o.Status = StatusConfirmed
+	o.recordEvent(OrderConfirmed{OrderID: o.ID, OccurredAt: time.Now().UTC()})
 	return nil
 }
 
@@ -104,9 +140,24 @@ func (o *Order) Fail() error {
 		return statusTransitionError(o.Status, StatusFailed)
 	}
 	o.Status = StatusFailed
+	o.recordEvent(OrderFailed{OrderID: o.ID, OccurredAt: time.Now().UTC()})
 	return nil
 }
 
+// InvalidTransitionError is returned by Confirm/Fail when the order is
+// not in the one status that transition is valid from. It is a
+// structured type, not a plain errors.New string, so a caller — the
+// HTTP handler, in this service — can errors.As it and read From/To to
+// decide how to respond, instead of pattern-matching an error string.
+type InvalidTransitionError struct {
+	From Status
+	To   Status
+}
+
+func (e *InvalidTransitionError) Error() string {
+	return "domain: cannot transition order from " + string(e.From) + " to " + string(e.To)
+}
+
 func statusTransitionError(from, to Status) error {
-	return errors.New("domain: cannot transition order from " + string(from) + " to " + string(to))
+	return &InvalidTransitionError{From: from, To: to}
 }

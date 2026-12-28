@@ -9,6 +9,7 @@ import (
 	"log/slog"
 	"net/http"
 
+	"github.com/ekiametis91/go-fintech-saas-kit/pkg/apierrors"
 	"github.com/ekiametis91/go-fintech-saas-kit/pkg/money"
 	"github.com/ekiametis91/go-fintech-saas-kit/services/example-orders/internal/application/ports"
 	"github.com/ekiametis91/go-fintech-saas-kit/services/example-orders/internal/application/usecases"
@@ -73,15 +74,15 @@ func toOrderResponse(order *domain.Order) orderResponse {
 func (h *Handler) handleCreateOrder(w http.ResponseWriter, r *http.Request) {
 	var req createOrderRequest
 	if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
-		writeError(w, http.StatusBadRequest, "invalid JSON body")
+		apierrors.WriteHTTP(w, apierrors.Validation("INVALID_BODY", "request body is not valid JSON"))
 		return
 	}
 	if req.IdempotencyKey == "" {
-		writeError(w, http.StatusBadRequest, "idempotency_key is required")
+		apierrors.WriteHTTP(w, apierrors.Validation("MISSING_IDEMPOTENCY_KEY", "idempotency_key is required"))
 		return
 	}
 	if len(req.Items) == 0 {
-		writeError(w, http.StatusBadRequest, "items must not be empty")
+		apierrors.WriteHTTP(w, apierrors.Validation("EMPTY_ITEMS", "items must not be empty"))
 		return
 	}
 
@@ -96,33 +97,46 @@ func (h *Handler) handleCreateOrder(w http.ResponseWriter, r *http.Request) {
 
 	order, err := h.createOrder.Execute(r.Context(), req.IdempotencyKey, req.CustomerID, items)
 	if err != nil {
-		h.logger.ErrorContext(r.Context(), "create order failed", "error", err)
-		switch {
-		case errors.Is(err, domain.ErrEmptyOrder), errors.Is(err, money.ErrCurrencyMismatch):
-			writeError(w, http.StatusBadRequest, err.Error())
-		default:
-			writeError(w, http.StatusInternalServerError, "failed to create order")
-		}
+		apierrors.WriteHTTP(w, h.createOrderError(r, err))
 		return
 	}
 
 	writeJSON(w, http.StatusCreated, toOrderResponse(order))
 }
 
+// createOrderError is this action's own small catalog: every error
+// CreateOrderUseCase.Execute can return, mapped to the one static,
+// request-data-free *apierrors.Error a client sees for it. A case this
+// switch does not recognize falls through to apierrors.Internal, after
+// the raw error (never shown to the client) is logged for whoever is
+// on call.
+func (h *Handler) createOrderError(r *http.Request, err error) *apierrors.Error {
+	switch {
+	case errors.Is(err, domain.ErrEmptyOrder):
+		return apierrors.Validation("EMPTY_ORDER", "an order must have at least one line item")
+	case errors.Is(err, money.ErrCurrencyMismatch):
+		return apierrors.Validation("CURRENCY_MISMATCH", "all line items must share one currency")
+	default:
+		h.logger.ErrorContext(r.Context(), "create order failed", "error", err)
+		return apierrors.Internal(err)
+	}
+}
+
 func (h *Handler) handleGetOrder(w http.ResponseWriter, r *http.Request) {
 	id, err := uuid.Parse(chi.URLParam(r, "id"))
 	if err != nil {
-		writeError(w, http.StatusBadRequest, "invalid order id")
+		apierrors.WriteHTTP(w, apierrors.Validation("INVALID_ORDER_ID", "order id is not a valid UUID"))
 		return
 	}
 
 	order, err := h.getOrder.Execute(r.Context(), id)
 	if err != nil {
 		if errors.Is(err, ports.ErrOrderNotFound) {
-			writeError(w, http.StatusNotFound, "order not found")
+			apierrors.WriteHTTP(w, apierrors.NotFound("ORDER_NOT_FOUND", "order not found"))
 			return
 		}
-		writeError(w, http.StatusInternalServerError, "failed to fetch order")
+		h.logger.ErrorContext(r.Context(), "get order failed", "error", err)
+		apierrors.WriteHTTP(w, apierrors.Internal(err))
 		return
 	}
 
@@ -133,8 +147,4 @@ func writeJSON(w http.ResponseWriter, status int, body any) {
 	w.Header().Set("Content-Type", "application/json")
 	w.WriteHeader(status)
 	_ = json.NewEncoder(w).Encode(body)
-}
-
-func writeError(w http.ResponseWriter, status int, message string) {
-	writeJSON(w, status, map[string]string{"error": message})
 }

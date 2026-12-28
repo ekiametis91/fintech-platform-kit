@@ -111,6 +111,19 @@ func TestHandleGetOrderNotFound(t *testing.T) {
 	if rec.Code != http.StatusNotFound {
 		t.Fatalf("status = %d, want 404", rec.Code)
 	}
+
+	var body struct {
+		Error struct {
+			Code    string `json:"code"`
+			Message string `json:"message"`
+		} `json:"error"`
+	}
+	if err := json.Unmarshal(rec.Body.Bytes(), &body); err != nil {
+		t.Fatalf("unmarshal error response: %v", err)
+	}
+	if body.Error.Code != "ORDER_NOT_FOUND" {
+		t.Fatalf("error.code = %q, want ORDER_NOT_FOUND", body.Error.Code)
+	}
 }
 
 func TestHandleCreateOrderRejectsEmptyItems(t *testing.T) {
@@ -124,5 +137,18 @@ func TestHandleCreateOrderRejectsEmptyItems(t *testing.T) {
 
 	if rec.Code != http.StatusBadRequest {
 		t.Fatalf("status = %d, want 400", rec.Code)
+	}
+
+	var errBody struct {
+		Error struct {
+			Code    string `json:"code"`
+			Message string `json:"message"`
+		} `json:"error"`
+	}
+	if err := json.Unmarshal(rec.Body.Bytes(), &errBody); err != nil {
+		t.Fatalf("unmarshal error response: %v", err)
+	}
+	if errBody.Error.Code != "EMPTY_ITEMS" {
+		t.Fatalf("error.code = %q, want EMPTY_ITEMS", errBody.Error.Code)
 	}
 }

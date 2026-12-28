@@ -57,8 +57,17 @@ func TestConfirmThenFailIsRejected(t *testing.T) {
 		t.Fatalf("Status = %q, want confirmed", order.Status)
 	}
 
-	if err := order.Fail(); err == nil {
+	err = order.Fail()
+	if err == nil {
 		t.Fatal("Fail() after Confirm() error = nil, want an error (one-shot transition)")
+	}
+
+	var transitionErr *InvalidTransitionError
+	if !errors.As(err, &transitionErr) {
+		t.Fatalf("Fail() error = %v, want an *InvalidTransitionError", err)
+	}
+	if transitionErr.From != StatusConfirmed || transitionErr.To != StatusFailed {
+		t.Fatalf("got From=%q To=%q, want From=%q To=%q", transitionErr.From, transitionErr.To, StatusConfirmed, StatusFailed)
 	}
 }
 
