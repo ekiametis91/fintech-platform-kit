@@ -7,5 +7,6 @@ use (
 	./pkg/concurrency
 	./pkg/events
 	./pkg/auth
+	./pkg/apierrors
 	./services/example-orders
 )
