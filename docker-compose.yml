@@ -1,0 +1,124 @@
+# The golden path: both example services, each with its own Postgres
+# and its own outbox relay, plus the Redis example-orders' idempotency
+# lock needs. No Kafka, no Elasticsearch — both relays fall back to
+# logging instead of publishing, and wallet-ledger's CQRS read side
+# falls back to an in-memory fake, exactly as each service's own
+# cmd/*/main.go already documents. Add docker-compose.cqrs.yml on top
+# to bring up Kafka, Elasticsearch and the projector that bridges them
+# — see the root README's "Running it" section.
+#
+# JWT_SECRET below is a fixed, committed, 32+ byte string — correct
+# for local development, wrong for anything else. A real deployment
+# sources it from this kit's secrets-store Terraform module, never
+# from a file checked into git.
+
+services:
+  postgres-orders:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: example_orders
+      POSTGRES_PASSWORD: devpassword
+    ports:
+      - "28311:5432"
+    volumes:
+      - ./services/example-orders/migrations:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 2s
+      timeout: 3s
+      retries: 15
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "28313:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 2s
+      timeout: 3s
+      retries: 15
+
+  example-orders-api:
+    build:
+      context: .
+      dockerfile: services/example-orders/Dockerfile
+      target: api
+    depends_on:
+      postgres-orders:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgres://postgres:devpassword@postgres-orders:5432/example_orders
+      REDIS_ADDR: redis:6379
+      JWT_SECRET: dev-only-secret-at-least-32-bytes-long!
+    ports:
+      - "28380:8080"
+
+  example-orders-relay:
+    build:
+      context: .
+      dockerfile: services/example-orders/Dockerfile
+      target: relay
+    depends_on:
+      postgres-orders:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgres://postgres:devpassword@postgres-orders:5432/example_orders
+
+  postgres-wallet-ledger:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: wallet_ledger
+      POSTGRES_PASSWORD: devpassword
+    ports:
+      - "28312:5432"
+    volumes:
+      - ./services/wallet-ledger/migrations:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 2s
+      timeout: 3s
+      retries: 15
+
+  wallet-ledger-api:
+    build:
+      context: .
+      dockerfile: services/wallet-ledger/Dockerfile
+      target: api
+    depends_on:
+      postgres-wallet-ledger:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgres://postgres:devpassword@postgres-wallet-ledger:5432/wallet_ledger
+      JWT_SECRET: dev-only-secret-at-least-32-bytes-long!
+    ports:
+      - "28381:8081"
+
+  wallet-ledger-relay:
+    build:
+      context: .
+      dockerfile: services/wallet-ledger/Dockerfile
+      target: relay
+    depends_on:
+      postgres-wallet-ledger:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgres://postgres:devpassword@postgres-wallet-ledger:5432/wallet_ledger
+
+  wallet-ledger-reconcile:
+    build:
+      context: .
+      dockerfile: services/wallet-ledger/Dockerfile
+      target: reconcile
+    depends_on:
+      postgres-wallet-ledger:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgres://postgres:devpassword@postgres-wallet-ledger:5432/wallet_ledger
+    # No restart policy, no "command: sleep": this is meant to be run
+    # on demand — `docker compose run --rm wallet-ledger-reconcile` —
+    # the same one-shot-job shape cmd/reconcile's own doc comment
+    # describes for a real Kubernetes CronJob.
+    profiles:
+      - tools
