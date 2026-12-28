@@ -18,7 +18,7 @@ const claimsContextKey contextKey = iota
 func Middleware(issuer *TokenIssuer) func(http.Handler) http.Handler {
 	return func(next http.Handler) http.Handler {
 		return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-			token, ok := bearerToken(r.Header.Get("Authorization"))
+			token, ok := BearerToken(r.Header.Get("Authorization"))
 			if !ok {
 				http.Error(w, "missing or malformed Authorization header", http.StatusUnauthorized)
 				return
@@ -30,8 +30,7 @@ func Middleware(issuer *TokenIssuer) func(http.Handler) http.Handler {
 				return
 			}
 
-			ctx := context.WithValue(r.Context(), claimsContextKey, claims)
-			next.ServeHTTP(w, r.WithContext(ctx))
+			next.ServeHTTP(w, r.WithContext(WithClaims(r.Context(), claims)))
 		})
 	}
 }
@@ -53,13 +52,30 @@ func RequireRole(role string) func(http.Handler) http.Handler {
 	}
 }
 
-// FromContext retrieves the Claims that Middleware stored on ctx.
+// FromContext retrieves the Claims that Middleware (or WithClaims,
+// called directly by a transport that isn't net/http middleware —
+// see each service's ConnectRPC auth interceptor) stored on ctx.
 func FromContext(ctx context.Context) (*Claims, bool) {
 	claims, ok := ctx.Value(claimsContextKey).(*Claims)
 	return claims, ok
 }
 
-func bearerToken(header string) (string, bool) {
+// WithClaims returns a copy of ctx carrying claims, retrievable by
+// FromContext — the one place this package's context key is written,
+// so every transport that authenticates a caller (HTTP middleware,
+// a ConnectRPC interceptor, anything added later) goes through the
+// same function instead of each re-deriving its own context key.
+func WithClaims(ctx context.Context, claims *Claims) context.Context {
+	return context.WithValue(ctx, claimsContextKey, claims)
+}
+
+// BearerToken extracts the token from an "Authorization: Bearer
+// <token>" header value. Exported so every transport's own
+// auth-checking code (HTTP middleware here, a ConnectRPC interceptor
+// elsewhere) parses the header exactly the same way — this is
+// security-relevant string parsing, the one kind of logic this kit
+// does not duplicate per transport.
+func BearerToken(header string) (string, bool) {
 	const prefix = "Bearer "
 	if !strings.HasPrefix(header, prefix) {
 		return "", false
