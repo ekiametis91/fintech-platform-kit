@@ -46,7 +46,7 @@ jobs:
 
       - name: gosec
         run: |
-          for m in pkg/money pkg/observability pkg/resilience pkg/concurrency pkg/events pkg/auth services/example-orders; do
+          for m in pkg/money pkg/observability pkg/resilience pkg/concurrency pkg/events pkg/auth pkg/saga pkg/apierrors pkg/broker/kafka services/example-orders services/wallet-ledger; do
             echo "==> gosec $m"
             (cd "$m" && GOWORK=off "$(go env GOPATH)/bin/gosec" ./...)
           done
@@ -54,10 +54,39 @@ jobs:
       - name: govulncheck
         run: |
           go install golang.org/x/vuln/cmd/govulncheck@latest
-          for m in pkg/money pkg/observability pkg/resilience pkg/concurrency pkg/events pkg/auth services/example-orders; do
+          for m in pkg/money pkg/observability pkg/resilience pkg/concurrency pkg/events pkg/auth pkg/saga pkg/apierrors pkg/broker/kafka services/example-orders services/wallet-ledger; do
             echo "==> govulncheck $m"
             (cd "$m" && GOWORK=off "$(go env GOPATH)/bin/govulncheck" ./...)
           done
+
+  proto:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # buf breaking needs main's history to diff against
+
+      - uses: bufbuild/buf-setup-action@v1
+
+      - name: buf lint
+        run: cd proto && buf lint
+
+      - name: buf breaking (against main)
+        if: github.ref != 'refs/heads/main'
+        run: cd proto && buf breaking --against '../.git#branch=main,subdir=proto'
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.23"
+          cache: false
+
+      - name: generated Go code is up to date
+        run: |
+          go install google.golang.org/protobuf/cmd/protoc-gen-go@v1.36.1
+          go install connectrpc.com/connect/cmd/protoc-gen-connect-go@v1.17.0
+          export PATH="$PATH:$(go env GOPATH)/bin"
+          make proto-go
+          git diff --exit-code -- '**/connect/gen/**' || (echo "proto/*.proto changed without running 'make proto-go' — commit the regenerated code." && exit 1)
 
   terraform:
     runs-on: ubuntu-latest
