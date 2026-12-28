@@ -24,6 +24,13 @@ GET  /wallets/{id}/transactions     → the CQRS projection (eventually consiste
 Every write carries an `idempotency_key`; retrying the same request
 with the same key is a no-op, not a second operation.
 
+The exact same six operations are also reachable over ConnectRPC
+(`WalletService` in `proto/wallet/v1/wallet.proto`), mounted on the
+same `cmd/api` port alongside these REST routes — see
+`internal/adapters/inbound/connect` and ADR 0010. REST stays the
+directly-curlable path; ConnectRPC is what a BFF or another service
+calls.
+
 ## Source of truth vs. cache
 
 `ledger_entries` is append-only and is the source of truth. `wallets.balance_cents`

@@ -1,0 +1,25 @@
+// Package common.v1 holds the one message every service's ConnectRPC
+// adapter attaches to a connect.Error as an error detail: the same
+// (code, message) shape pkg/apierrors already serializes over REST
+// (ADR 0010). A ConnectRPC client reads this detail to get the exact
+// same machine-readable error code a REST client gets from the JSON
+// body's "error.code" field, instead of parsing the RPC status
+// message's text.
+//
+// This file has no service, only a message — it is generated into
+// both services' own trees (gen/common/v1), never into a shared
+// module, the same "every service owns its own generated code" rule
+// orders.proto and wallet.proto follow.
+syntax = "proto3";
+
+package common.v1;
+
+// go_package is set per-service at generate time (see
+// buf.gen.orders-go.yaml and buf.gen.wallet-go.yaml), since this file
+// is generated into each service's own tree, never a shared one.
+option go_package = "common/v1;commonv1";
+
+message ErrorDetail {
+  string code = 1;
+  string message = 2;
+}

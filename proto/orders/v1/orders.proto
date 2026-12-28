@@ -1,0 +1,59 @@
+// Package orders.v1 is example-orders' ConnectRPC contract — the
+// synchronous, internal interface the BFF and any other service calls
+// this service through (see ADR 0010). It is a second inbound
+// adapter alongside the service's existing REST handlers, not a
+// replacement: both call the exact same use cases
+// (internal/application/usecases), so this file changes only when
+// the internal contract itself needs a new operation, never as a
+// side effect of a REST-only change.
+//
+// Money is always amount_cents (int64) + currency (ISO 4217 string),
+// never a float — the same rule pkg/money enforces in Go (ADR 0002),
+// carried into the wire format so a TypeScript BFF can't reintroduce
+// float rounding error just because protobuf would let it.
+syntax = "proto3";
+
+package orders.v1;
+
+option go_package = "github.com/ekiametis91/go-fintech-saas-kit/services/example-orders/internal/adapters/inbound/connect/gen/orders/v1;ordersv1";
+
+message OrderItem {
+  string sku = 1;
+  int32 quantity = 2;
+  int64 unit_price_cents = 3;
+  string currency = 4;
+}
+
+message CreateOrderRequest {
+  string idempotency_key = 1;
+  string customer_id = 2;
+  repeated OrderItem items = 3;
+}
+
+message Order {
+  string id = 1;
+  string customer_id = 2;
+  int64 total_cents = 3;
+  string currency = 4;
+  string status = 5;
+}
+
+message CreateOrderResponse {
+  Order order = 1;
+}
+
+message GetOrderRequest {
+  string id = 1;
+}
+
+message GetOrderResponse {
+  Order order = 1;
+}
+
+// OrdersService is example-orders' one synchronous contract. It
+// deliberately has no streaming RPC: every operation here is a single
+// request/response, same shape as the REST routes it sits alongside.
+service OrdersService {
+  rpc CreateOrder(CreateOrderRequest) returns (CreateOrderResponse);
+  rpc GetOrder(GetOrderRequest) returns (GetOrderResponse);
+}

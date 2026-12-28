@@ -1,0 +1,18 @@
+# Generates Go + ConnectRPC code for orders.v1 straight into
+# example-orders' own module — no shared Go module for generated
+# code, consistent with this kit's module-per-service boundary
+# (ADR 0001). Run with the --path flag so this template only ever
+# touches orders/v1, never wallet/v1's own generated tree:
+#
+#   buf generate --template buf.gen.orders-go.yaml --path orders/v1
+#
+# (see Makefile's `proto-go` target, which runs both service
+# templates with the matching --path each needs).
+version: v2
+plugins:
+  - local: protoc-gen-go
+    out: ../services/example-orders/internal/adapters/inbound/connect/gen
+    opt: paths=source_relative
+  - local: protoc-gen-connect-go
+    out: ../services/example-orders/internal/adapters/inbound/connect/gen
+    opt: paths=source_relative

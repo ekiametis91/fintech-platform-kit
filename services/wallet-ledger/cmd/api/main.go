@@ -13,10 +13,13 @@ import (
 	"os"
 	"time"
 
+	connectrpc "connectrpc.com/connect"
 	"github.com/ekiametis91/go-fintech-saas-kit/pkg/auth"
 	"github.com/ekiametis91/go-fintech-saas-kit/pkg/events"
 	"github.com/ekiametis91/go-fintech-saas-kit/pkg/observability"
 	"github.com/ekiametis91/go-fintech-saas-kit/pkg/resilience"
+	connectadapter "github.com/ekiametis91/go-fintech-saas-kit/services/wallet-ledger/internal/adapters/inbound/connect"
+	"github.com/ekiametis91/go-fintech-saas-kit/services/wallet-ledger/internal/adapters/inbound/connect/gen/wallet/v1/walletv1connect"
 	httpadapter "github.com/ekiametis91/go-fintech-saas-kit/services/wallet-ledger/internal/adapters/inbound/http"
 	"github.com/ekiametis91/go-fintech-saas-kit/services/wallet-ledger/internal/adapters/outbound/elasticsearch"
 	"github.com/ekiametis91/go-fintech-saas-kit/services/wallet-ledger/internal/adapters/outbound/memory"
@@ -65,6 +68,19 @@ func main() {
 
 	router := chi.NewRouter()
 	handler.Routes(router, auth.Middleware(tokenIssuer))
+
+	// ConnectRPC alongside REST (ADR 0010) — every procedure except
+	// OpenWallet requires a token, same split as Routes above.
+	connectHandler := connectadapter.NewHandler(openWallet, deposit, withdraw, transfer, getStatement, searchTransactions, logger)
+	authInterceptor := connectadapter.AuthInterceptor(tokenIssuer, map[string]bool{
+		walletv1connect.WalletServiceDepositProcedure:            true,
+		walletv1connect.WalletServiceWithdrawProcedure:           true,
+		walletv1connect.WalletServiceTransferProcedure:           true,
+		walletv1connect.WalletServiceGetStatementProcedure:       true,
+		walletv1connect.WalletServiceSearchTransactionsProcedure: true,
+	})
+	connectPath, connectHTTPHandler := walletv1connect.NewWalletServiceHandler(connectHandler, connectrpc.WithInterceptors(authInterceptor))
+	router.Mount(connectPath, connectHTTPHandler)
 
 	addr := ":8081"
 	logger.Info("wallet-ledger listening", "addr", addr)

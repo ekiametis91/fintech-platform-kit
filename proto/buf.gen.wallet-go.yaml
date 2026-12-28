@@ -1,0 +1,12 @@
+# Same reasoning as buf.gen.orders-go.yaml, for wallet.v1 into
+# wallet-ledger's own module:
+#
+#   buf generate --template buf.gen.wallet-go.yaml --path wallet/v1
+version: v2
+plugins:
+  - local: protoc-gen-go
+    out: ../services/wallet-ledger/internal/adapters/inbound/connect/gen
+    opt: paths=source_relative
+  - local: protoc-gen-connect-go
+    out: ../services/wallet-ledger/internal/adapters/inbound/connect/gen
+    opt: paths=source_relative

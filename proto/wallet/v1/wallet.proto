@@ -1,0 +1,111 @@
+// Package wallet.v1 is wallet-ledger's ConnectRPC contract — see
+// orders.v1's own file header for why this exists alongside, not
+// instead of, the service's REST handlers, and for the money
+// encoding rule (ADR 0010).
+syntax = "proto3";
+
+package wallet.v1;
+
+option go_package = "github.com/ekiametis91/go-fintech-saas-kit/services/wallet-ledger/internal/adapters/inbound/connect/gen/wallet/v1;walletv1";
+
+message Wallet {
+  string id = 1;
+  string owner_id = 2;
+  int64 balance_cents = 3;
+  string currency = 4;
+  int64 version = 5;
+}
+
+message LedgerEntry {
+  string id = 1;
+  string direction = 2;
+  int64 amount_cents = 3;
+  string currency = 4;
+  string reference_id = 5;
+  string description = 6;
+}
+
+message Transaction {
+  string entry_id = 1;
+  string wallet_id = 2;
+  string owner_id = 3;
+  string direction = 4;
+  int64 amount_cents = 5;
+  string currency = 6;
+  string reference_id = 7;
+  string description = 8;
+}
+
+message OpenWalletRequest {
+  string owner_id = 1;
+  string currency = 2;
+}
+
+message OpenWalletResponse {
+  Wallet wallet = 1;
+}
+
+// idempotency_key doubles as the ledger entry's reference_id this
+// deposit produces — not a separate field, matching
+// DepositUseCase.Execute's own signature and the REST adapter's
+// identical request shape.
+message DepositRequest {
+  string idempotency_key = 1;
+  string wallet_id = 2;
+  int64 amount_cents = 3;
+  string currency = 4;
+}
+
+message DepositResponse {
+  Wallet wallet = 1;
+}
+
+// See DepositRequest's comment on idempotency_key.
+message WithdrawRequest {
+  string idempotency_key = 1;
+  string wallet_id = 2;
+  int64 amount_cents = 3;
+  string currency = 4;
+}
+
+message WithdrawResponse {
+  Wallet wallet = 1;
+}
+
+message TransferRequest {
+  string idempotency_key = 1;
+  string from_wallet_id = 2;
+  string to_wallet_id = 3;
+  int64 amount_cents = 4;
+  string currency = 5;
+}
+
+message TransferResponse {}
+
+message GetStatementRequest {
+  string wallet_id = 1;
+}
+
+message GetStatementResponse {
+  repeated LedgerEntry entries = 1;
+}
+
+message SearchTransactionsRequest {
+  string wallet_id = 1;
+  string direction = 2;
+  string reference_id = 3;
+}
+
+message SearchTransactionsResponse {
+  repeated Transaction transactions = 1;
+}
+
+// WalletService is wallet-ledger's one synchronous contract.
+service WalletService {
+  rpc OpenWallet(OpenWalletRequest) returns (OpenWalletResponse);
+  rpc Deposit(DepositRequest) returns (DepositResponse);
+  rpc Withdraw(WithdrawRequest) returns (WithdrawResponse);
+  rpc Transfer(TransferRequest) returns (TransferResponse);
+  rpc GetStatement(GetStatementRequest) returns (GetStatementResponse);
+  rpc SearchTransactions(SearchTransactionsRequest) returns (SearchTransactionsResponse);
+}

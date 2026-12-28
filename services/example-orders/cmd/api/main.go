@@ -17,9 +17,12 @@ import (
 	"net/http"
 	"os"
 
+	connectrpc "connectrpc.com/connect"
 	"github.com/ekiametis91/go-fintech-saas-kit/pkg/auth"
 	"github.com/ekiametis91/go-fintech-saas-kit/pkg/events"
 	"github.com/ekiametis91/go-fintech-saas-kit/pkg/observability"
+	connectadapter "github.com/ekiametis91/go-fintech-saas-kit/services/example-orders/internal/adapters/inbound/connect"
+	"github.com/ekiametis91/go-fintech-saas-kit/services/example-orders/internal/adapters/inbound/connect/gen/orders/v1/ordersv1connect"
 	httpadapter "github.com/ekiametis91/go-fintech-saas-kit/services/example-orders/internal/adapters/inbound/http"
 	"github.com/ekiametis91/go-fintech-saas-kit/services/example-orders/internal/adapters/outbound/memory"
 	"github.com/ekiametis91/go-fintech-saas-kit/services/example-orders/internal/adapters/outbound/postgres"
@@ -82,6 +85,20 @@ func main() {
 
 	router := chi.NewRouter()
 	handler.Routes(router, auth.Middleware(tokenIssuer))
+
+	// ConnectRPC is this service's second inbound adapter (ADR 0010):
+	// the synchronous, internal transport a BFF or another service
+	// calls through, mounted alongside — never instead of — the REST
+	// routes above, onto the same chi router (chi.Mount accepts any
+	// http.Handler, and a generated ConnectRPC handler is exactly
+	// that). CreateOrder requires a caller's token the same way its
+	// REST route does; GetOrder doesn't, same asymmetry as REST.
+	connectHandler := connectadapter.NewHandler(createOrder, getOrder, logger)
+	authInterceptor := connectadapter.AuthInterceptor(tokenIssuer, map[string]bool{
+		ordersv1connect.OrdersServiceCreateOrderProcedure: true,
+	})
+	connectPath, connectHTTPHandler := ordersv1connect.NewOrdersServiceHandler(connectHandler, connectrpc.WithInterceptors(authInterceptor))
+	router.Mount(connectPath, connectHTTPHandler)
 
 	addr := ":8080"
 	logger.Info("example-orders listening", "addr", addr)

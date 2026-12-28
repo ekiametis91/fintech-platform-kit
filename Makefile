@@ -1,6 +1,6 @@
 MODULES := pkg/money pkg/observability pkg/resilience pkg/concurrency pkg/events pkg/auth pkg/apierrors pkg/broker/kafka pkg/saga services/example-orders services/wallet-ledger
 
-.PHONY: build test vet fmt fmt-check tidy ci tf-fmt-check tf-validate
+.PHONY: build test vet fmt fmt-check tidy ci tf-fmt-check tf-validate proto-lint proto-breaking proto-go
 
 # Every target loops over each module with GOWORK=off: the one way this
 # kit is known to build correctly on every Go toolchain (see README,
@@ -48,4 +48,19 @@ tf-validate:
 		(cd "$$dir" && terraform init -backend=false -input=false >/dev/null && terraform validate) || exit 1; \
 	done
 
-ci: fmt-check vet test build tf-fmt-check tf-validate
+ci: fmt-check vet test build tf-fmt-check tf-validate proto-lint proto-breaking
+
+# proto/ holds the ConnectRPC contract source (ADR 0010): one schema,
+# generated Go code straight into each service's own module (no shared
+# Go module for generated code — see proto/buf.gen.*-go.yaml's own
+# comments), and later, a TypeScript client generated the same way for
+# the BFF.
+proto-lint:
+	cd proto && buf lint
+
+proto-breaking:
+	cd proto && buf breaking --against '.git#branch=main,subdir=proto'
+
+proto-go:
+	cd proto && buf generate --template buf.gen.orders-go.yaml --path orders/v1 --path common/v1
+	cd proto && buf generate --template buf.gen.wallet-go.yaml --path wallet/v1 --path common/v1

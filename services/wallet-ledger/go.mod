@@ -3,6 +3,7 @@ module github.com/ekiametis91/go-fintech-saas-kit/services/wallet-ledger
 go 1.26.0
 
 require (
+	connectrpc.com/connect v1.21.1
 	github.com/ekiametis91/go-fintech-saas-kit/pkg/apierrors v0.0.0-00010101000000-000000000000
 	github.com/ekiametis91/go-fintech-saas-kit/pkg/auth v0.0.0-00010101000000-000000000000
 	github.com/ekiametis91/go-fintech-saas-kit/pkg/events v0.0.0
@@ -11,6 +12,7 @@ require (
 	github.com/ekiametis91/go-fintech-saas-kit/pkg/resilience v0.0.0-00010101000000-000000000000
 	github.com/ekiametis91/go-fintech-saas-kit/pkg/saga v0.0.0-00010101000000-000000000000
 	github.com/google/uuid v1.6.0
+	google.golang.org/protobuf v1.36.11
 )
 
 require (
@@ -42,7 +44,6 @@ require (
 	google.golang.org/genproto/googleapis/api v0.0.0-20241104194629-dd2ea8efbc28 // indirect
 	google.golang.org/genproto/googleapis/rpc v0.0.0-20241104194629-dd2ea8efbc28 // indirect
 	google.golang.org/grpc v1.67.1 // indirect
-	google.golang.org/protobuf v1.36.11 // indirect
 )
 
 require (
