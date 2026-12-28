@@ -1,0 +1,66 @@
+mutation OpenWallet($input: OpenWalletInput!) {
+  openWallet(input: $input) {
+    id
+    ownerId
+    balance {
+      cents
+      currency
+    }
+    version
+  }
+}
+
+mutation Deposit($input: DepositInput!) {
+  deposit(input: $input) {
+    id
+    ownerId
+    balance {
+      cents
+      currency
+    }
+    version
+  }
+}
+
+mutation Withdraw($input: WithdrawInput!) {
+  withdraw(input: $input) {
+    id
+    ownerId
+    balance {
+      cents
+      currency
+    }
+    version
+  }
+}
+
+mutation Transfer($input: TransferInput!) {
+  transfer(input: $input)
+}
+
+query WalletStatement($walletId: ID!) {
+  walletStatement(walletId: $walletId) {
+    id
+    direction
+    amount {
+      cents
+      currency
+    }
+    referenceId
+    description
+  }
+}
+
+query SearchTransactions($walletId: ID, $direction: LedgerDirection, $referenceId: String) {
+  searchTransactions(walletId: $walletId, direction: $direction, referenceId: $referenceId) {
+    entryId
+    walletId
+    direction
+    amount {
+      cents
+      currency
+    }
+    referenceId
+    description
+  }
+}

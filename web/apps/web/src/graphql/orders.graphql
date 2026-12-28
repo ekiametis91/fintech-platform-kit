@@ -1,0 +1,25 @@
+mutation CreateOrder($input: CreateOrderInput!) {
+  createOrder(input: $input) {
+    id
+    customerId
+    walletId
+    status
+    total {
+      cents
+      currency
+    }
+  }
+}
+
+query OrdersByIds($ids: [ID!]!) {
+  orders(ids: $ids) {
+    id
+    customerId
+    walletId
+    status
+    total {
+      cents
+      currency
+    }
+  }
+}

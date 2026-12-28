@@ -58,11 +58,11 @@ importers:
   apps/web:
     dependencies:
       '@apollo/client':
-        specifier: 4.3.12
-        version: 4.3.12(graphql-ws@6.5.0(graphql@17.1.0))(graphql@17.1.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(rxjs@7.8.2)
+        specifier: 3.14.1
+        version: 3.14.1(@types/react@19.3.4)(graphql-ws@6.5.0(graphql@16.15.0))(graphql@16.15.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       graphql:
-        specifier: 17.1.0
-        version: 17.1.0
+        specifier: 16.15.0
+        version: 16.15.0
       react:
         specifier: 19.3.1
         version: 19.3.1
@@ -75,16 +75,16 @@ importers:
     devDependencies:
       '@graphql-codegen/cli':
         specifier: 8.0.0
-        version: 8.0.0(@types/node@24.9.2)(graphql@17.1.0)(typescript@5.9.3)
+        version: 8.0.0(@types/node@24.9.2)(graphql@16.15.0)(typescript@5.9.3)
       '@graphql-codegen/typescript':
         specifier: 7.0.2
-        version: 7.0.2(graphql@17.1.0)
+        version: 7.0.2(graphql@16.15.0)
       '@graphql-codegen/typescript-operations':
         specifier: 7.0.5
-        version: 7.0.5(graphql@17.1.0)
+        version: 7.0.5(graphql@16.15.0)
       '@graphql-codegen/typescript-react-apollo':
         specifier: 6.0.1
-        version: 6.0.1(graphql@17.1.0)
+        version: 6.0.1(graphql@16.15.0)
       '@types/react':
         specifier: 19.3.4
         version: 19.3.4
@@ -96,7 +96,7 @@ importers:
         version: 6.4.0(vite@8.4.6(@types/node@24.9.2)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1))
       msw:
         specifier: 3.0.13
-        version: 3.0.13(@types/node@24.9.2)(graphql@17.1.0)(typescript@5.9.3)(vite@8.4.6(@types/node@24.9.2)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1))
+        version: 3.0.13(@types/node@24.9.2)(graphql@16.15.0)(typescript@5.9.3)(vite@8.4.6(@types/node@24.9.2)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1))
       typescript:
         specifier: 5.9.3
         version: 5.9.3
@@ -105,7 +105,7 @@ importers:
         version: 8.4.6(@types/node@24.9.2)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1)
       vitest:
         specifier: 5.1.2
-        version: 5.1.2(@types/node@24.9.2)(msw@3.0.13(@types/node@24.9.2)(graphql@17.1.0)(typescript@5.9.3)(vite@8.4.6(@types/node@24.9.2)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1)))(vite@8.4.6(@types/node@24.9.2)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1))
+        version: 5.1.2(@types/node@24.9.2)(msw@3.0.13(@types/node@24.9.2)(graphql@16.15.0)(typescript@5.9.3)(vite@8.4.6(@types/node@24.9.2)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1)))(vite@8.4.6(@types/node@24.9.2)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1))
 
   packages/graphql-schema: {}
 
@@ -116,14 +116,13 @@ packages:
     peerDependencies:
       graphql: 14.x || 15.x || 16.x || 17.x
 
-  '@apollo/client@4.3.12':
-    resolution: {integrity: sha512-F8jASAE9F1J+5G89rq3Lsl/8wKOR1jgTxR8Hwryt9ns0FOIMyiNvx216FyQmwg9Ar0pCr267t5oKXGWK24SPnQ==}
+  '@apollo/client@3.14.1':
+    resolution: {integrity: sha512-SgGX6E23JsZhUdG2anxiyHvEvvN6CUaI4ZfMsndZFeuHPXL3H0IsaiNAhLITSISbeyeYd+CBd9oERXQDdjXWZw==}
     peerDependencies:
-      graphql: ^16.0.0 || ^17.0.0
+      graphql: ^15.0.0 || ^16.0.0
       graphql-ws: ^5.5.5 || ^6.0.3
-      react: ^17.0.0 || ^18.0.0 || >=19.0.0-rc
-      react-dom: ^17.0.0 || ^18.0.0 || >=19.0.0-rc
-      rxjs: ^7.3.0
+      react: ^16.8.0 || ^17.0.0 || ^18.0.0 || >=19.0.0-rc
+      react-dom: ^16.8.0 || ^17.0.0 || ^18.0.0 || >=19.0.0-rc
       subscriptions-transport-ws: ^0.9.0 || ^0.11.0
     peerDependenciesMeta:
       graphql-ws:
@@ -1612,6 +1611,10 @@ packages:
       ws:
         optional: true
 
+  graphql@16.15.0:
+    resolution: {integrity: sha512-32kz9FecohDiC/tgcViwnRXM7HFBVTPiW7pHO+DikKOI5KjhU/jNULOReXsrFqt2WAYbE9xFXsTffJw6iTO8qw==}
+    engines: {node: ^12.22.0 || ^14.16.0 || ^16.0.0 || >=17.0.0}
+
   graphql@17.1.0:
     resolution: {integrity: sha512-JKCOa7rSQNrket/JFhuua86hljUO+IIpyUHfKxlKD6FEfbrLX8jc1FDrA0KPKI+s8OspBCF/5npYccAICHXPpQ==}
     engines: {node: ^22.0.0 || ^24.0.0 || >=26.0.0}
@@ -1636,6 +1639,9 @@ packages:
 
   headers-polyfill@5.0.1:
     resolution: {integrity: sha512-1TJ6Fih/b8h5TIcv+1+Hw0PDQWJTKDKzFZzcKOiW1wJza3XoAQlkCuXLbymPYB8+ZQyw8mHvdw560e8zVFIWyA==}
+
+  hoist-non-react-statics@3.3.2:
+    resolution: {integrity: sha512-/gGivxi8JPKWNm/W0jSmzcMPpfpPLc3dY/6GxhX2hQ9iGj3aDfklV4ET7NjKpSinLpJ5vafa9iiGIEZg10SfBw==}
 
   http-errors@2.0.1:
     resolution: {integrity: sha512-4FbRdAX+bSdmo4AUFuS0WNiPz8NgFt+r8ThgNWmlrjQjt1Q7ZR9+zTlce2859x4KSXrwIsaeTqDoKQmtP8pLmQ==}
@@ -2052,6 +2058,9 @@ packages:
     resolution: {integrity: sha512-BcO2AITrmcLMT9E6ePMePF2b8zIO3bDQrwcojnCZFncJ0V5cdITS09TOST7mj1wm/lCCMPmwkYUX3kY5zdLifA==}
     engines: {node: ^10 || ^12 || >=14}
 
+  prop-types@15.8.1:
+    resolution: {integrity: sha512-oj87CgZICdulUohogVAR7AjlC0327U4el4L6eAvOqCeudMDVU0NThNaV+b9Df4dXgSP1gXMTnPdhfe/2qDH5cg==}
+
   qs@6.17.2:
     resolution: {integrity: sha512-bvpC1/FAyCs9N4zOou5SfKHfyzEnDadNuspMmBKFU7enxU6Mx2DMtDhXavBs2G3SC1SpyDhJkOk5InIIMMEksw==}
     engines: {node: '>=0.6'}
@@ -2064,6 +2073,9 @@ packages:
     resolution: {integrity: sha512-Y0bARz53lhEC1NMCASs0/j+faB/zqt3R8hpvg1e8+61ZVJ4UL0UdC4cBbXfZMcIuhrfgeILTLe+ZeBCavQPtKQ==}
     peerDependencies:
       react: ^19.3.1
+
+  react-is@16.13.1:
+    resolution: {integrity: sha512-24e6ynE2H+OKt4kqsOvNd8kBpV65zoxbA4BVsEOB3ARVWQki/DHzaUoC5KuON/BiccDaCCTZBuOcfZs70kR8bQ==}
 
   react-router@8.5.5:
     resolution: {integrity: sha512-32uuYM/Yc647w2J5x/nbT+WNZbdoqGdUegH0Pg51nXEGdrt5VppHQzQ1V4cACcFMpdf00ohQw16eCGZwpJvATg==}
@@ -2084,6 +2096,17 @@ packages:
   react@19.3.1:
     resolution: {integrity: sha512-QNhWdt7nrgVWWQG58QuGsAR3jv3Hbe4mb4vz7w2csnHavciZJgda1CPNaldF6eVxv90ud3jUXpKlHL69gO38yw==}
     engines: {node: '>=0.10.0'}
+
+  rehackt@0.1.0:
+    resolution: {integrity: sha512-7kRDOuLHB87D/JESKxQoRwv4DzbIdwkAGQ7p6QKGdVlY1IZheUnVhlk/4UZlNUVxdAXpyxikE3URsG067ybVzw==}
+    peerDependencies:
+      '@types/react': '*'
+      react: '*'
+    peerDependenciesMeta:
+      '@types/react':
+        optional: true
+      react:
+        optional: true
 
   remedial@1.0.8:
     resolution: {integrity: sha512-/62tYiOe6DzS5BqVsNpH/nkGlX45C/Sp6V+NtiN6JQNS1Viay7cWkazmRkrQrdFj2eshDe96SIQNIoMxqhzBOg==}
@@ -2120,9 +2143,6 @@ packages:
     resolution: {integrity: sha512-H0C5vEUKNnSf+RE2ZAx4VHMOX8taWVXwTaQTXVvluKxJyew/IBeyK+WzAIobk4CkV7RGkxb43SVnggpsk4O3MQ==}
     engines: {node: ^20.19.0 || >=22.12.0}
     hasBin: true
-
-  rxjs@7.8.2:
-    resolution: {integrity: sha512-dhKf903U/PQZY6boNNtAGdWbG85WAbjT/1xYoZIC7FAY0yWapOBQVsVrDl58W86//e1VpMNBtRV4MaXfdMySFA==}
 
   safe-buffer@5.2.1:
     resolution: {integrity: sha512-rp3So07KcdmmKbGvgaNxQSJr7bGVSVk5S9Eq1F+ppbRo70+YeaDxkw5Dd8NPN+GD6bjnYm2VuPuCXmpuYvmCXQ==}
@@ -2224,6 +2244,10 @@ packages:
   swap-case@3.0.3:
     resolution: {integrity: sha512-6p4op8wE9CQv7uDFzulI6YXUw4lD9n4oQierdbFThEKVWVQcbQcUjdP27W8XE7V4QnWmnq9jueSHceyyQnqQVA==}
 
+  symbol-observable@4.0.0:
+    resolution: {integrity: sha512-b19dMThMV4HVFynSAM1++gBHAbk2Tc/osgLIBZMKsyqh34jb2e8Os7T6ZW/Bt3pJFdBTd2JwAnAAEQV7rSNvcQ==}
+    engines: {node: '>=0.10'}
+
   sync-fetch@0.7.1:
     resolution: {integrity: sha512-tTw2sPVgJb/ZO+Uz5Cs1haWg7aL0cw+DvD8mXos+ws5YaelM3IBZ50M717T1+RD5Qq0TdeZ/EI/wVMnAdJA0Eg==}
     engines: {node: '>=22.12.0'}
@@ -2273,6 +2297,10 @@ packages:
   tough-cookie@6.1.1:
     resolution: {integrity: sha512-rc1lW5ADTz0l5vDXcz/9SU9ud2n5c3eNyDHOaQjf1Qxiu6F4s/DcyCDRsRQ1E2jrgxrS9ig3WhK50nZtuoQ0Dw==}
     engines: {node: '>=16'}
+
+  ts-invariant@0.10.3:
+    resolution: {integrity: sha512-uivwYcQaxAucv1CzRp2n/QdYPo4ILf9VXgH19zEIjFx2EJufV16P0JtJVpYHy89DItG6Kwj2oIUjrcK5au+4tQ==}
+    engines: {node: '>=8'}
 
   ts-log@3.0.3:
     resolution: {integrity: sha512-4uxVlS/cbNFeSmZbXgBCq+MRkbck1iW7B2Vqd+gziasf//uZP/HFI2IcoHlyYWFgFRl+5G5iqHe4RvY/h/qUxw==}
@@ -2486,27 +2514,40 @@ packages:
     resolution: {integrity: sha512-xYqdZFUK/VYazNl/oCDYN+3WloWQwMfZxBoiNt6qNyk+xfOdi598muWE42rNZFp1kNOiqW936q5RhUdnpqElSg==}
     engines: {node: '>=18'}
 
+  zen-observable-ts@1.2.5:
+    resolution: {integrity: sha512-QZWQekv6iB72Naeake9hS1KxHlotfRpe+WGNbNx5/ta+R3DNjVO2bswf63gXlWDcs+EMd7XY8HfVQyP1X6T4Zg==}
+
+  zen-observable@0.8.15:
+    resolution: {integrity: sha512-PQ2PC7R9rslx84ndNBZB/Dkv8V8fZEpk83RLgXtYd0fwUgEjseMn1Dgajh2x6S8QbZAFa9p2qVCEuYZNgve0dQ==}
+
 snapshots:
 
   '@apollo/cache-control-types@1.1.0(graphql@17.1.0)':
     dependencies:
       graphql: 17.1.0
 
-  '@apollo/client@4.3.12(graphql-ws@6.5.0(graphql@17.1.0))(graphql@17.1.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(rxjs@7.8.2)':
+  '@apollo/client@3.14.1(@types/react@19.3.4)(graphql-ws@6.5.0(graphql@16.15.0))(graphql@16.15.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
-      '@graphql-typed-document-node/core': 3.3.0(graphql@17.1.0)
+      '@graphql-typed-document-node/core': 3.3.0(graphql@16.15.0)
       '@wry/caches': 1.0.1
       '@wry/equality': 0.5.7
       '@wry/trie': 0.5.0
-      graphql: 17.1.0
-      graphql-tag: 2.13.0(graphql@17.1.0)
+      graphql: 16.15.0
+      graphql-tag: 2.13.0(graphql@16.15.0)
+      hoist-non-react-statics: 3.3.2
       optimism: 0.18.1
-      rxjs: 7.8.2
+      prop-types: 15.8.1
+      rehackt: 0.1.0(@types/react@19.3.4)(react@19.3.1)
+      symbol-observable: 4.0.0
+      ts-invariant: 0.10.3
       tslib: 2.9.1
+      zen-observable-ts: 1.2.5
     optionalDependencies:
-      graphql-ws: 6.5.0(graphql@17.1.0)
+      graphql-ws: 6.5.0(graphql@16.15.0)
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
+    transitivePeerDependencies:
+      - '@types/react'
 
   '@apollo/protobufjs@1.2.8':
     dependencies:
@@ -2610,10 +2651,10 @@ snapshots:
 
   '@apollo/utils.withrequired@3.0.0': {}
 
-  '@ardatan/relay-compiler@13.0.6(graphql@17.1.0)':
+  '@ardatan/relay-compiler@13.0.6(graphql@16.15.0)':
     dependencies:
       '@babel/runtime': 8.1.8
-      graphql: 17.1.0
+      graphql: 16.15.0
       immutable: 5.2.1
       invariant: 2.2.4
 
@@ -2860,38 +2901,38 @@ snapshots:
 
   '@fastify/busboy@3.2.7': {}
 
-  '@graphql-codegen/add@8.0.0(graphql@17.1.0)':
+  '@graphql-codegen/add@8.0.0(graphql@16.15.0)':
     dependencies:
-      '@graphql-codegen/plugin-helpers': 8.0.0(graphql@17.1.0)
-      graphql: 17.1.0
+      '@graphql-codegen/plugin-helpers': 8.0.0(graphql@16.15.0)
+      graphql: 16.15.0
       tslib: 2.9.1
 
-  '@graphql-codegen/cli@8.0.0(@types/node@24.9.2)(graphql@17.1.0)(typescript@5.9.3)':
+  '@graphql-codegen/cli@8.0.0(@types/node@24.9.2)(graphql@16.15.0)(typescript@5.9.3)':
     dependencies:
       '@babel/generator': 7.29.21
       '@babel/template': 7.29.17
       '@babel/types': 7.29.20
-      '@graphql-codegen/client-preset': 7.0.1(graphql@17.1.0)
-      '@graphql-codegen/core': 7.0.0(graphql@17.1.0)
-      '@graphql-codegen/plugin-helpers': 8.0.0(graphql@17.1.0)
-      '@graphql-tools/apollo-engine-loader': 9.0.11(graphql@17.1.0)
-      '@graphql-tools/code-file-loader': 9.1.4(graphql@17.1.0)
-      '@graphql-tools/git-loader': 9.0.12(graphql@17.1.0)
-      '@graphql-tools/github-loader': 10.0.13(@types/node@24.9.2)(graphql@17.1.0)
-      '@graphql-tools/graphql-file-loader': 9.1.4(graphql@17.1.0)
-      '@graphql-tools/json-file-loader': 9.0.11(graphql@17.1.0)
-      '@graphql-tools/load': 9.1.5(graphql@17.1.0)
-      '@graphql-tools/merge': 10.0.11(graphql@17.1.0)
-      '@graphql-tools/url-loader': 10.2.0(@types/node@24.9.2)(graphql@17.1.0)
-      '@graphql-tools/utils': 13.2.4(graphql@17.1.0)
+      '@graphql-codegen/client-preset': 7.0.1(graphql@16.15.0)
+      '@graphql-codegen/core': 7.0.0(graphql@16.15.0)
+      '@graphql-codegen/plugin-helpers': 8.0.0(graphql@16.15.0)
+      '@graphql-tools/apollo-engine-loader': 9.0.11(graphql@16.15.0)
+      '@graphql-tools/code-file-loader': 9.1.4(graphql@16.15.0)
+      '@graphql-tools/git-loader': 9.0.12(graphql@16.15.0)
+      '@graphql-tools/github-loader': 10.0.13(@types/node@24.9.2)(graphql@16.15.0)
+      '@graphql-tools/graphql-file-loader': 9.1.4(graphql@16.15.0)
+      '@graphql-tools/json-file-loader': 9.0.11(graphql@16.15.0)
+      '@graphql-tools/load': 9.1.5(graphql@16.15.0)
+      '@graphql-tools/merge': 10.0.11(graphql@16.15.0)
+      '@graphql-tools/url-loader': 10.2.0(@types/node@24.9.2)(graphql@16.15.0)
+      '@graphql-tools/utils': 13.2.4(graphql@16.15.0)
       '@inquirer/prompts': 8.8.2(@types/node@24.9.2)
       '@whatwg-node/fetch': 0.10.13
       chalk: 5.6.2
       cosmiconfig: 9.0.2(typescript@5.9.3)
       debounce: 3.0.0
       detect-indent: 7.0.2
-      graphql: 17.1.0
-      graphql-config: 6.0.0(@types/node@24.9.2)(graphql@17.1.0)(typescript@5.9.3)
+      graphql: 16.15.0
+      graphql-config: 6.0.0(@types/node@24.9.2)(graphql@16.15.0)(typescript@5.9.3)
       is-glob: 4.0.3
       jiti: 2.7.0
       json-to-pretty-yaml: 1.2.2
@@ -2913,279 +2954,285 @@ snapshots:
       - typescript
       - ws
 
-  '@graphql-codegen/client-preset@7.0.1(graphql@17.1.0)':
+  '@graphql-codegen/client-preset@7.0.1(graphql@16.15.0)':
     dependencies:
       '@babel/helper-plugin-utils': 7.29.17
       '@babel/template': 7.29.17
-      '@graphql-codegen/add': 8.0.0(graphql@17.1.0)
-      '@graphql-codegen/gql-tag-operations': 7.0.0(graphql@17.1.0)
-      '@graphql-codegen/plugin-helpers': 8.0.0(graphql@17.1.0)
-      '@graphql-codegen/typed-document-node': 8.0.0(graphql@17.1.0)
-      '@graphql-codegen/typescript': 7.0.2(graphql@17.1.0)
-      '@graphql-codegen/typescript-operations': 7.0.5(graphql@17.1.0)
-      '@graphql-codegen/visitor-plugin-common': 8.0.5(graphql@17.1.0)
-      '@graphql-tools/documents': 2.0.0(graphql@17.1.0)
-      '@graphql-tools/utils': 13.2.4(graphql@17.1.0)
-      '@graphql-typed-document-node/core': 3.2.0(graphql@17.1.0)
-      graphql: 17.1.0
+      '@graphql-codegen/add': 8.0.0(graphql@16.15.0)
+      '@graphql-codegen/gql-tag-operations': 7.0.0(graphql@16.15.0)
+      '@graphql-codegen/plugin-helpers': 8.0.0(graphql@16.15.0)
+      '@graphql-codegen/typed-document-node': 8.0.0(graphql@16.15.0)
+      '@graphql-codegen/typescript': 7.0.2(graphql@16.15.0)
+      '@graphql-codegen/typescript-operations': 7.0.5(graphql@16.15.0)
+      '@graphql-codegen/visitor-plugin-common': 8.0.5(graphql@16.15.0)
+      '@graphql-tools/documents': 2.0.0(graphql@16.15.0)
+      '@graphql-tools/utils': 13.2.4(graphql@16.15.0)
+      '@graphql-typed-document-node/core': 3.2.0(graphql@16.15.0)
+      graphql: 16.15.0
       tslib: 2.9.1
 
-  '@graphql-codegen/core@7.0.0(graphql@17.1.0)':
+  '@graphql-codegen/core@7.0.0(graphql@16.15.0)':
     dependencies:
-      '@graphql-codegen/plugin-helpers': 8.0.0(graphql@17.1.0)
-      '@graphql-tools/schema': 11.0.11(graphql@17.1.0)
-      '@graphql-tools/utils': 13.2.4(graphql@17.1.0)
-      graphql: 17.1.0
+      '@graphql-codegen/plugin-helpers': 8.0.0(graphql@16.15.0)
+      '@graphql-tools/schema': 11.0.11(graphql@16.15.0)
+      '@graphql-tools/utils': 13.2.4(graphql@16.15.0)
+      graphql: 16.15.0
       tslib: 2.9.1
 
-  '@graphql-codegen/gql-tag-operations@7.0.0(graphql@17.1.0)':
+  '@graphql-codegen/gql-tag-operations@7.0.0(graphql@16.15.0)':
     dependencies:
-      '@graphql-codegen/plugin-helpers': 8.0.0(graphql@17.1.0)
-      '@graphql-codegen/visitor-plugin-common': 8.0.5(graphql@17.1.0)
+      '@graphql-codegen/plugin-helpers': 8.0.0(graphql@16.15.0)
+      '@graphql-codegen/visitor-plugin-common': 8.0.5(graphql@16.15.0)
       auto-bind: 5.0.1
-      graphql: 17.1.0
+      graphql: 16.15.0
       tslib: 2.9.1
 
-  '@graphql-codegen/plugin-helpers@8.0.0(graphql@17.1.0)':
+  '@graphql-codegen/plugin-helpers@8.0.0(graphql@16.15.0)':
     dependencies:
-      '@graphql-tools/apollo-engine-loader': 9.0.11(graphql@17.1.0)
-      '@graphql-tools/utils': 13.2.4(graphql@17.1.0)
+      '@graphql-tools/apollo-engine-loader': 9.0.11(graphql@16.15.0)
+      '@graphql-tools/utils': 13.2.4(graphql@16.15.0)
       change-case-all: 2.2.0
       common-tags: 1.8.2
-      graphql: 17.1.0
+      graphql: 16.15.0
       import-from: 4.0.0
       tslib: 2.9.1
 
-  '@graphql-codegen/schema-ast@7.0.0(graphql@17.1.0)':
+  '@graphql-codegen/schema-ast@7.0.0(graphql@16.15.0)':
     dependencies:
-      '@graphql-codegen/plugin-helpers': 8.0.0(graphql@17.1.0)
-      graphql: 17.1.0
+      '@graphql-codegen/plugin-helpers': 8.0.0(graphql@16.15.0)
+      graphql: 16.15.0
       tslib: 2.8.1
 
-  '@graphql-codegen/typed-document-node@8.0.0(graphql@17.1.0)':
+  '@graphql-codegen/typed-document-node@8.0.0(graphql@16.15.0)':
     dependencies:
-      '@graphql-codegen/plugin-helpers': 8.0.0(graphql@17.1.0)
-      '@graphql-codegen/visitor-plugin-common': 8.0.5(graphql@17.1.0)
+      '@graphql-codegen/plugin-helpers': 8.0.0(graphql@16.15.0)
+      '@graphql-codegen/visitor-plugin-common': 8.0.5(graphql@16.15.0)
       auto-bind: 5.0.1
       change-case-all: 2.2.0
-      graphql: 17.1.0
+      graphql: 16.15.0
       tslib: 2.9.1
 
-  '@graphql-codegen/typescript-operations@7.0.5(graphql@17.1.0)':
+  '@graphql-codegen/typescript-operations@7.0.5(graphql@16.15.0)':
     dependencies:
-      '@graphql-codegen/plugin-helpers': 8.0.0(graphql@17.1.0)
-      '@graphql-codegen/schema-ast': 7.0.0(graphql@17.1.0)
-      '@graphql-codegen/visitor-plugin-common': 8.0.5(graphql@17.1.0)
+      '@graphql-codegen/plugin-helpers': 8.0.0(graphql@16.15.0)
+      '@graphql-codegen/schema-ast': 7.0.0(graphql@16.15.0)
+      '@graphql-codegen/visitor-plugin-common': 8.0.5(graphql@16.15.0)
       auto-bind: 5.0.1
-      graphql: 17.1.0
+      graphql: 16.15.0
       tslib: 2.9.1
 
-  '@graphql-codegen/typescript-react-apollo@6.0.1(graphql@17.1.0)':
+  '@graphql-codegen/typescript-react-apollo@6.0.1(graphql@16.15.0)':
     dependencies:
-      '@graphql-codegen/plugin-helpers': 8.0.0(graphql@17.1.0)
-      '@graphql-codegen/visitor-plugin-common': 8.0.5(graphql@17.1.0)
+      '@graphql-codegen/plugin-helpers': 8.0.0(graphql@16.15.0)
+      '@graphql-codegen/visitor-plugin-common': 8.0.5(graphql@16.15.0)
       auto-bind: 4.0.0
       change-case-all: 1.0.15
-      graphql: 17.1.0
+      graphql: 16.15.0
       tslib: 2.9.1
 
-  '@graphql-codegen/typescript@7.0.2(graphql@17.1.0)':
+  '@graphql-codegen/typescript@7.0.2(graphql@16.15.0)':
     dependencies:
-      '@graphql-codegen/plugin-helpers': 8.0.0(graphql@17.1.0)
-      '@graphql-codegen/schema-ast': 7.0.0(graphql@17.1.0)
-      '@graphql-codegen/visitor-plugin-common': 8.0.5(graphql@17.1.0)
+      '@graphql-codegen/plugin-helpers': 8.0.0(graphql@16.15.0)
+      '@graphql-codegen/schema-ast': 7.0.0(graphql@16.15.0)
+      '@graphql-codegen/visitor-plugin-common': 8.0.5(graphql@16.15.0)
       auto-bind: 5.0.1
-      graphql: 17.1.0
+      graphql: 16.15.0
       tslib: 2.8.1
 
-  '@graphql-codegen/visitor-plugin-common@8.0.5(graphql@17.1.0)':
+  '@graphql-codegen/visitor-plugin-common@8.0.5(graphql@16.15.0)':
     dependencies:
-      '@graphql-codegen/plugin-helpers': 8.0.0(graphql@17.1.0)
-      '@graphql-tools/optimize': 3.0.0(graphql@17.1.0)
-      '@graphql-tools/relay-operation-optimizer': 8.0.12(graphql@17.1.0)
-      '@graphql-tools/utils': 13.2.4(graphql@17.1.0)
+      '@graphql-codegen/plugin-helpers': 8.0.0(graphql@16.15.0)
+      '@graphql-tools/optimize': 3.0.0(graphql@16.15.0)
+      '@graphql-tools/relay-operation-optimizer': 8.0.12(graphql@16.15.0)
+      '@graphql-tools/utils': 13.2.4(graphql@16.15.0)
       auto-bind: 5.0.1
       change-case-all: 2.2.0
       dependency-graph: 1.0.0
-      graphql: 17.1.0
-      graphql-tag: 2.13.0(graphql@17.1.0)
+      graphql: 16.15.0
+      graphql-tag: 2.13.0(graphql@16.15.0)
       parse-filepath: 1.0.2
       tslib: 2.8.1
 
   '@graphql-hive/signal@3.1.0': {}
 
-  '@graphql-mesh/hash-sha256@0.0.1(graphql@17.1.0)':
+  '@graphql-mesh/hash-sha256@0.0.1(graphql@16.15.0)':
     dependencies:
       '@whatwg-node/fetch': 0.12.1
-      graphql: 17.1.0
+      graphql: 16.15.0
       tslib: 2.9.1
 
-  '@graphql-tools/apollo-engine-loader@9.0.11(graphql@17.1.0)':
+  '@graphql-tools/apollo-engine-loader@9.0.11(graphql@16.15.0)':
     dependencies:
-      '@graphql-tools/utils': 13.2.4(graphql@17.1.0)
+      '@graphql-tools/utils': 13.2.4(graphql@16.15.0)
       '@whatwg-node/fetch': 0.12.1
-      graphql: 17.1.0
+      graphql: 16.15.0
       sync-fetch: 0.7.1
       tslib: 2.9.1
 
-  '@graphql-tools/batch-execute@11.0.5(graphql@17.1.0)':
+  '@graphql-tools/batch-execute@11.0.5(graphql@16.15.0)':
     dependencies:
       '@graphql-hive/signal': 3.1.0
-      '@graphql-tools/utils': 13.2.4(graphql@17.1.0)
+      '@graphql-tools/utils': 13.2.4(graphql@16.15.0)
       '@whatwg-node/promise-helpers': 2.0.2
       dataloader: 2.2.3
-      graphql: 17.1.0
+      graphql: 16.15.0
       tslib: 2.9.1
 
-  '@graphql-tools/code-file-loader@9.1.4(graphql@17.1.0)':
+  '@graphql-tools/code-file-loader@9.1.4(graphql@16.15.0)':
     dependencies:
-      '@graphql-tools/graphql-tag-pluck': 9.0.12(graphql@17.1.0)
-      '@graphql-tools/load-files': 8.0.11(graphql@17.1.0)
-      '@graphql-tools/utils': 13.2.4(graphql@17.1.0)
-      graphql: 17.1.0
+      '@graphql-tools/graphql-tag-pluck': 9.0.12(graphql@16.15.0)
+      '@graphql-tools/load-files': 8.0.11(graphql@16.15.0)
+      '@graphql-tools/utils': 13.2.4(graphql@16.15.0)
+      graphql: 16.15.0
       tslib: 2.9.1
       unixify: 1.0.0
 
-  '@graphql-tools/delegate@14.0.9(graphql@17.1.0)':
+  '@graphql-tools/delegate@14.0.9(graphql@16.15.0)':
     dependencies:
-      '@graphql-tools/batch-execute': 11.0.5(graphql@17.1.0)
-      '@graphql-tools/executor': 4.2.1(graphql@17.1.0)
-      '@graphql-tools/schema': 11.0.11(graphql@17.1.0)
-      '@graphql-tools/utils': 13.2.4(graphql@17.1.0)
+      '@graphql-tools/batch-execute': 11.0.5(graphql@16.15.0)
+      '@graphql-tools/executor': 4.2.1(graphql@16.15.0)
+      '@graphql-tools/schema': 11.0.11(graphql@16.15.0)
+      '@graphql-tools/utils': 13.2.4(graphql@16.15.0)
       '@whatwg-node/promise-helpers': 2.0.2
       dataloader: 2.2.3
-      graphql: 17.1.0
+      graphql: 16.15.0
       tslib: 2.9.1
 
-  '@graphql-tools/documents@2.0.0(graphql@17.1.0)':
+  '@graphql-tools/documents@2.0.0(graphql@16.15.0)':
     dependencies:
-      graphql: 17.1.0
+      graphql: 16.15.0
       tslib: 2.9.1
 
-  '@graphql-tools/executor-common@2.1.2(graphql@17.1.0)':
+  '@graphql-tools/executor-common@2.1.2(graphql@16.15.0)':
     dependencies:
       '@envelop/core': 6.0.2
-      '@graphql-tools/utils': 13.2.4(graphql@17.1.0)
+      '@graphql-tools/utils': 13.2.4(graphql@16.15.0)
       '@whatwg-node/fetch': 0.12.1
-      graphql: 17.1.0
+      graphql: 16.15.0
 
-  '@graphql-tools/executor-graphql-ws@4.0.5(graphql@17.1.0)':
+  '@graphql-tools/executor-graphql-ws@4.0.5(graphql@16.15.0)':
     dependencies:
-      '@graphql-tools/executor-common': 2.1.2(graphql@17.1.0)
-      '@graphql-tools/utils': 13.2.4(graphql@17.1.0)
+      '@graphql-tools/executor-common': 2.1.2(graphql@16.15.0)
+      '@graphql-tools/utils': 13.2.4(graphql@16.15.0)
       '@whatwg-node/disposablestack': 0.1.0
-      graphql: 17.1.0
-      graphql-ws: 6.5.0(graphql@17.1.0)
+      graphql: 16.15.0
+      graphql-ws: 6.5.0(graphql@16.15.0)
       tslib: 2.9.1
     transitivePeerDependencies:
       - '@fastify/websocket'
       - crossws
       - ws
 
-  '@graphql-tools/executor-http@4.1.3(@types/node@24.9.2)(graphql@17.1.0)':
+  '@graphql-tools/executor-http@4.1.3(@types/node@24.9.2)(graphql@16.15.0)':
     dependencies:
       '@graphql-hive/signal': 3.1.0
-      '@graphql-mesh/hash-sha256': 0.0.1(graphql@17.1.0)
-      '@graphql-tools/executor-common': 2.1.2(graphql@17.1.0)
-      '@graphql-tools/utils': 13.2.4(graphql@17.1.0)
+      '@graphql-mesh/hash-sha256': 0.0.1(graphql@16.15.0)
+      '@graphql-tools/executor-common': 2.1.2(graphql@16.15.0)
+      '@graphql-tools/utils': 13.2.4(graphql@16.15.0)
       '@repeaterjs/repeater': 3.1.0
       '@whatwg-node/disposablestack': 0.1.0
       '@whatwg-node/fetch': 0.12.1
       '@whatwg-node/promise-helpers': 2.0.2
       extract-files: 14.0.0
-      graphql: 17.1.0
+      graphql: 16.15.0
       meros: 1.3.2(@types/node@24.9.2)
       tslib: 2.9.1
     transitivePeerDependencies:
       - '@types/node'
 
-  '@graphql-tools/executor-legacy-ws@2.1.1(graphql@17.1.0)':
+  '@graphql-tools/executor-legacy-ws@2.1.1(graphql@16.15.0)':
     dependencies:
-      '@graphql-tools/executor-common': 2.1.2(graphql@17.1.0)
-      '@graphql-tools/utils': 13.2.4(graphql@17.1.0)
+      '@graphql-tools/executor-common': 2.1.2(graphql@16.15.0)
+      '@graphql-tools/utils': 13.2.4(graphql@16.15.0)
       '@whatwg-node/promise-helpers': 2.0.2
-      graphql: 17.1.0
+      graphql: 16.15.0
       tslib: 2.9.1
 
-  '@graphql-tools/executor@4.2.1(graphql@17.1.0)':
+  '@graphql-tools/executor@4.2.1(graphql@16.15.0)':
     dependencies:
-      '@graphql-tools/utils': 13.2.4(graphql@17.1.0)
-      '@graphql-typed-document-node/core': 3.3.0(graphql@17.1.0)
+      '@graphql-tools/utils': 13.2.4(graphql@16.15.0)
+      '@graphql-typed-document-node/core': 3.3.0(graphql@16.15.0)
       '@repeaterjs/repeater': 3.1.0
       '@whatwg-node/disposablestack': 0.1.0
       '@whatwg-node/promise-helpers': 2.0.2
-      graphql: 17.1.0
+      graphql: 16.15.0
       tslib: 2.9.1
 
-  '@graphql-tools/git-loader@9.0.12(graphql@17.1.0)':
+  '@graphql-tools/git-loader@9.0.12(graphql@16.15.0)':
     dependencies:
-      '@graphql-tools/graphql-tag-pluck': 9.0.12(graphql@17.1.0)
-      '@graphql-tools/utils': 13.2.4(graphql@17.1.0)
-      graphql: 17.1.0
+      '@graphql-tools/graphql-tag-pluck': 9.0.12(graphql@16.15.0)
+      '@graphql-tools/utils': 13.2.4(graphql@16.15.0)
+      graphql: 16.15.0
       is-glob: 4.0.3
       micromatch: 4.0.8
       tslib: 2.9.1
       unixify: 1.0.0
 
-  '@graphql-tools/github-loader@10.0.13(@types/node@24.9.2)(graphql@17.1.0)':
+  '@graphql-tools/github-loader@10.0.13(@types/node@24.9.2)(graphql@16.15.0)':
     dependencies:
-      '@graphql-tools/executor-http': 4.1.3(@types/node@24.9.2)(graphql@17.1.0)
-      '@graphql-tools/graphql-tag-pluck': 9.0.12(graphql@17.1.0)
-      '@graphql-tools/utils': 13.2.4(graphql@17.1.0)
+      '@graphql-tools/executor-http': 4.1.3(@types/node@24.9.2)(graphql@16.15.0)
+      '@graphql-tools/graphql-tag-pluck': 9.0.12(graphql@16.15.0)
+      '@graphql-tools/utils': 13.2.4(graphql@16.15.0)
       '@whatwg-node/fetch': 0.12.1
       '@whatwg-node/promise-helpers': 2.0.2
-      graphql: 17.1.0
+      graphql: 16.15.0
       sync-fetch: 0.7.1
       tslib: 2.9.1
     transitivePeerDependencies:
       - '@types/node'
 
-  '@graphql-tools/graphql-file-loader@9.1.4(graphql@17.1.0)':
+  '@graphql-tools/graphql-file-loader@9.1.4(graphql@16.15.0)':
     dependencies:
-      '@graphql-tools/import': 8.0.11(graphql@17.1.0)
-      '@graphql-tools/load-files': 8.0.11(graphql@17.1.0)
-      '@graphql-tools/utils': 13.2.4(graphql@17.1.0)
-      graphql: 17.1.0
+      '@graphql-tools/import': 8.0.11(graphql@16.15.0)
+      '@graphql-tools/load-files': 8.0.11(graphql@16.15.0)
+      '@graphql-tools/utils': 13.2.4(graphql@16.15.0)
+      graphql: 16.15.0
       tslib: 2.9.1
       unixify: 1.0.0
 
-  '@graphql-tools/graphql-tag-pluck@9.0.12(graphql@17.1.0)':
+  '@graphql-tools/graphql-tag-pluck@9.0.12(graphql@16.15.0)':
     dependencies:
       '@babel/core': 8.1.9
       '@babel/parser': 8.1.9
       '@babel/traverse': 8.1.8
       '@babel/types': 8.1.8
-      '@graphql-tools/utils': 13.2.4(graphql@17.1.0)
-      graphql: 17.1.0
+      '@graphql-tools/utils': 13.2.4(graphql@16.15.0)
+      graphql: 16.15.0
       tslib: 2.9.1
 
-  '@graphql-tools/import@8.0.11(graphql@17.1.0)':
+  '@graphql-tools/import@8.0.11(graphql@16.15.0)':
     dependencies:
-      '@graphql-tools/utils': 13.2.4(graphql@17.1.0)
-      graphql: 17.1.0
+      '@graphql-tools/utils': 13.2.4(graphql@16.15.0)
+      graphql: 16.15.0
       resolve-from: 5.0.0
       tslib: 2.9.1
 
-  '@graphql-tools/json-file-loader@9.0.11(graphql@17.1.0)':
+  '@graphql-tools/json-file-loader@9.0.11(graphql@16.15.0)':
     dependencies:
-      '@graphql-tools/load-files': 8.0.11(graphql@17.1.0)
-      '@graphql-tools/utils': 13.2.4(graphql@17.1.0)
-      graphql: 17.1.0
+      '@graphql-tools/load-files': 8.0.11(graphql@16.15.0)
+      '@graphql-tools/utils': 13.2.4(graphql@16.15.0)
+      graphql: 16.15.0
       tslib: 2.9.1
       unixify: 1.0.0
 
-  '@graphql-tools/load-files@8.0.11(graphql@17.1.0)':
+  '@graphql-tools/load-files@8.0.11(graphql@16.15.0)':
     dependencies:
-      '@graphql-tools/utils': 13.2.4(graphql@17.1.0)
-      graphql: 17.1.0
+      '@graphql-tools/utils': 13.2.4(graphql@16.15.0)
+      graphql: 16.15.0
       tslib: 2.9.1
       unixify: 1.0.0
 
-  '@graphql-tools/load@9.1.5(graphql@17.1.0)':
+  '@graphql-tools/load@9.1.5(graphql@16.15.0)':
     dependencies:
-      '@graphql-tools/schema': 11.0.11(graphql@17.1.0)
-      '@graphql-tools/utils': 13.2.4(graphql@17.1.0)
-      graphql: 17.1.0
+      '@graphql-tools/schema': 11.0.11(graphql@16.15.0)
+      '@graphql-tools/utils': 13.2.4(graphql@16.15.0)
+      graphql: 16.15.0
+      tslib: 2.9.1
+
+  '@graphql-tools/merge@10.0.11(graphql@16.15.0)':
+    dependencies:
+      '@graphql-tools/utils': 13.2.4(graphql@16.15.0)
+      graphql: 16.15.0
       tslib: 2.9.1
 
   '@graphql-tools/merge@10.0.11(graphql@17.1.0)':
@@ -3194,17 +3241,24 @@ snapshots:
       graphql: 17.1.0
       tslib: 2.9.1
 
-  '@graphql-tools/optimize@3.0.0(graphql@17.1.0)':
+  '@graphql-tools/optimize@3.0.0(graphql@16.15.0)':
     dependencies:
-      graphql: 17.1.0
+      graphql: 16.15.0
       tslib: 2.8.1
 
-  '@graphql-tools/relay-operation-optimizer@8.0.12(graphql@17.1.0)':
+  '@graphql-tools/relay-operation-optimizer@8.0.12(graphql@16.15.0)':
     dependencies:
-      '@ardatan/relay-compiler': 13.0.6(graphql@17.1.0)
-      '@graphql-tools/utils': 13.2.4(graphql@17.1.0)
-      graphql: 17.1.0
+      '@ardatan/relay-compiler': 13.0.6(graphql@16.15.0)
+      '@graphql-tools/utils': 13.2.4(graphql@16.15.0)
+      graphql: 16.15.0
       tslib: 2.8.1
+
+  '@graphql-tools/schema@11.0.11(graphql@16.15.0)':
+    dependencies:
+      '@graphql-tools/merge': 10.0.11(graphql@16.15.0)
+      '@graphql-tools/utils': 13.2.4(graphql@16.15.0)
+      graphql: 16.15.0
+      tslib: 2.9.1
 
   '@graphql-tools/schema@11.0.11(graphql@17.1.0)':
     dependencies:
@@ -3213,16 +3267,16 @@ snapshots:
       graphql: 17.1.0
       tslib: 2.9.1
 
-  '@graphql-tools/url-loader@10.2.0(@types/node@24.9.2)(graphql@17.1.0)':
+  '@graphql-tools/url-loader@10.2.0(@types/node@24.9.2)(graphql@16.15.0)':
     dependencies:
-      '@graphql-tools/executor-graphql-ws': 4.0.5(graphql@17.1.0)
-      '@graphql-tools/executor-http': 4.1.3(@types/node@24.9.2)(graphql@17.1.0)
-      '@graphql-tools/executor-legacy-ws': 2.1.1(graphql@17.1.0)
-      '@graphql-tools/utils': 13.2.4(graphql@17.1.0)
-      '@graphql-tools/wrap': 12.0.10(graphql@17.1.0)
+      '@graphql-tools/executor-graphql-ws': 4.0.5(graphql@16.15.0)
+      '@graphql-tools/executor-http': 4.1.3(@types/node@24.9.2)(graphql@16.15.0)
+      '@graphql-tools/executor-legacy-ws': 2.1.1(graphql@16.15.0)
+      '@graphql-tools/utils': 13.2.4(graphql@16.15.0)
+      '@graphql-tools/wrap': 12.0.10(graphql@16.15.0)
       '@whatwg-node/fetch': 0.12.1
       '@whatwg-node/promise-helpers': 2.0.2
-      graphql: 17.1.0
+      graphql: 16.15.0
       sync-fetch: 0.7.1
       tslib: 2.9.1
     transitivePeerDependencies:
@@ -3231,6 +3285,13 @@ snapshots:
       - crossws
       - ws
 
+  '@graphql-tools/utils@13.2.4(graphql@16.15.0)':
+    dependencies:
+      '@graphql-typed-document-node/core': 3.3.0(graphql@16.15.0)
+      '@whatwg-node/promise-helpers': 2.0.2
+      graphql: 16.15.0
+      tslib: 2.9.1
+
   '@graphql-tools/utils@13.2.4(graphql@17.1.0)':
     dependencies:
       '@graphql-typed-document-node/core': 3.3.0(graphql@17.1.0)
@@ -3238,18 +3299,22 @@ snapshots:
       graphql: 17.1.0
       tslib: 2.9.1
 
-  '@graphql-tools/wrap@12.0.10(graphql@17.1.0)':
+  '@graphql-tools/wrap@12.0.10(graphql@16.15.0)':
     dependencies:
-      '@graphql-tools/delegate': 14.0.9(graphql@17.1.0)
-      '@graphql-tools/schema': 11.0.11(graphql@17.1.0)
-      '@graphql-tools/utils': 13.2.4(graphql@17.1.0)
+      '@graphql-tools/delegate': 14.0.9(graphql@16.15.0)
+      '@graphql-tools/schema': 11.0.11(graphql@16.15.0)
+      '@graphql-tools/utils': 13.2.4(graphql@16.15.0)
       '@whatwg-node/promise-helpers': 2.0.2
-      graphql: 17.1.0
+      graphql: 16.15.0
       tslib: 2.9.1
 
-  '@graphql-typed-document-node/core@3.2.0(graphql@17.1.0)':
+  '@graphql-typed-document-node/core@3.2.0(graphql@16.15.0)':
     dependencies:
-      graphql: 17.1.0
+      graphql: 16.15.0
+
+  '@graphql-typed-document-node/core@3.3.0(graphql@16.15.0)':
+    dependencies:
+      graphql: 16.15.0
 
   '@graphql-typed-document-node/core@3.3.0(graphql@17.1.0)':
     dependencies:
@@ -3556,6 +3621,16 @@ snapshots:
   '@vitejs/plugin-react@6.4.0(vite@8.4.6(@types/node@24.9.2)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1))':
     dependencies:
       '@rolldown/pluginutils': 1.1.2
+      vite: 8.4.6(@types/node@24.9.2)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1)
+
+  '@vitest/mocker@5.1.2(msw@3.0.13(@types/node@24.9.2)(graphql@16.15.0)(typescript@5.9.3)(vite@8.4.6(@types/node@24.9.2)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1)))(vite@8.4.6(@types/node@24.9.2)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1))':
+    dependencies:
+      '@jridgewell/trace-mapping': 0.3.31
+      '@vitest/spy': 5.1.2
+      estree-walker: 3.0.3
+      magic-string: 1.5.3
+    optionalDependencies:
+      msw: 3.0.13(@types/node@24.9.2)(graphql@16.15.0)(typescript@5.9.3)(vite@8.4.6(@types/node@24.9.2)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1))
       vite: 8.4.6(@types/node@24.9.2)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1)
 
   '@vitest/mocker@5.1.2(msw@3.0.13(@types/node@24.9.2)(graphql@17.1.0)(typescript@5.9.3)(vite@8.4.6(@types/node@24.9.2)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1)))(vite@8.4.6(@types/node@24.9.2)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1))':
@@ -4004,16 +4079,16 @@ snapshots:
 
   gopd@1.2.0: {}
 
-  graphql-config@6.0.0(@types/node@24.9.2)(graphql@17.1.0)(typescript@5.9.3):
+  graphql-config@6.0.0(@types/node@24.9.2)(graphql@16.15.0)(typescript@5.9.3):
     dependencies:
-      '@graphql-tools/graphql-file-loader': 9.1.4(graphql@17.1.0)
-      '@graphql-tools/json-file-loader': 9.0.11(graphql@17.1.0)
-      '@graphql-tools/load': 9.1.5(graphql@17.1.0)
-      '@graphql-tools/merge': 10.0.11(graphql@17.1.0)
-      '@graphql-tools/url-loader': 10.2.0(@types/node@24.9.2)(graphql@17.1.0)
-      '@graphql-tools/utils': 13.2.4(graphql@17.1.0)
+      '@graphql-tools/graphql-file-loader': 9.1.4(graphql@16.15.0)
+      '@graphql-tools/json-file-loader': 9.0.11(graphql@16.15.0)
+      '@graphql-tools/load': 9.1.5(graphql@16.15.0)
+      '@graphql-tools/merge': 10.0.11(graphql@16.15.0)
+      '@graphql-tools/url-loader': 10.2.0(@types/node@24.9.2)(graphql@16.15.0)
+      '@graphql-tools/utils': 13.2.4(graphql@16.15.0)
       cosmiconfig: 8.3.6(typescript@5.9.3)
-      graphql: 17.1.0
+      graphql: 16.15.0
       jiti: 2.7.0
       minimatch: 10.2.6
       string-env-interpolation: 1.0.1
@@ -4025,14 +4100,16 @@ snapshots:
       - typescript
       - ws
 
-  graphql-tag@2.13.0(graphql@17.1.0):
+  graphql-tag@2.13.0(graphql@16.15.0):
     dependencies:
-      graphql: 17.1.0
+      graphql: 16.15.0
       tslib: 2.9.1
 
-  graphql-ws@6.5.0(graphql@17.1.0):
+  graphql-ws@6.5.0(graphql@16.15.0):
     dependencies:
-      graphql: 17.1.0
+      graphql: 16.15.0
+
+  graphql@16.15.0: {}
 
   graphql@17.1.0: {}
 
@@ -4059,6 +4136,10 @@ snapshots:
     dependencies:
       '@types/set-cookie-parser': 2.4.10
       set-cookie-parser: 3.2.3
+
+  hoist-non-react-statics@3.3.2:
+    dependencies:
+      react-is: 16.13.1
 
   http-errors@2.0.1:
     dependencies:
@@ -4286,6 +4367,28 @@ snapshots:
 
   ms@2.1.3: {}
 
+  msw@3.0.13(@types/node@24.9.2)(graphql@16.15.0)(typescript@5.9.3)(vite@8.4.6(@types/node@24.9.2)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1)):
+    dependencies:
+      '@inquirer/confirm': 6.4.2(@types/node@24.9.2)
+      '@msw/url': 0.1.3
+      '@mswjs/interceptors': 0.45.16
+      cookie: 2.0.2
+      headers-polyfill: 5.0.1
+      is-node-process: 1.2.0
+      outvariant: 1.4.3
+      rettime: 0.11.13
+      tough-cookie: 6.1.1
+      type-fest: 5.10.0
+      until-async: 3.0.3
+      yargs: 18.2.1
+    optionalDependencies:
+      graphql: 16.15.0
+      typescript: 5.9.3
+      vite: 8.4.6(@types/node@24.9.2)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1)
+    transitivePeerDependencies:
+      - '@types/node'
+      - supports-color
+
   msw@3.0.13(@types/node@24.9.2)(graphql@17.1.0)(typescript@5.9.3)(vite@8.4.6(@types/node@24.9.2)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1)):
     dependencies:
       '@inquirer/confirm': 6.4.2(@types/node@24.9.2)
@@ -4307,6 +4410,7 @@ snapshots:
     transitivePeerDependencies:
       - '@types/node'
       - supports-color
+    optional: true
 
   mute-stream@3.0.0: {}
 
@@ -4417,6 +4521,12 @@ snapshots:
       picocolors: 1.1.1
       source-map-js: 1.3.0
 
+  prop-types@15.8.1:
+    dependencies:
+      loose-envify: 1.4.0
+      object-assign: 4.1.1
+      react-is: 16.13.1
+
   qs@6.17.2:
     dependencies:
       es-define-property: 1.0.1
@@ -4434,6 +4544,8 @@ snapshots:
       react: 19.3.1
       scheduler: 0.28.0
 
+  react-is@16.13.1: {}
+
   react-router@8.5.5(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1):
     dependencies:
       '@remix-run/route-pattern': 0.22.1
@@ -4445,6 +4557,11 @@ snapshots:
       react-dom: 19.3.1(react@19.3.1)
 
   react@19.3.1: {}
+
+  rehackt@0.1.0(@types/react@19.3.4)(react@19.3.1):
+    optionalDependencies:
+      '@types/react': 19.3.4
+      react: 19.3.1
 
   remedial@1.0.8: {}
 
@@ -4488,10 +4605,6 @@ snapshots:
       '@rolldown/binding-wasm32-wasi': 1.6.0
       '@rolldown/binding-win32-arm64-msvc': 1.6.0
       '@rolldown/binding-win32-x64-msvc': 1.6.0
-
-  rxjs@7.8.2:
-    dependencies:
-      tslib: 2.9.1
 
   safe-buffer@5.2.1: {}
 
@@ -4606,6 +4719,8 @@ snapshots:
 
   swap-case@3.0.3: {}
 
+  symbol-observable@4.0.0: {}
+
   sync-fetch@0.7.1:
     dependencies:
       node-fetch: 3.3.2
@@ -4650,6 +4765,10 @@ snapshots:
   tough-cookie@6.1.1:
     dependencies:
       tldts: 7.6.10
+
+  ts-invariant@0.10.3:
+    dependencies:
+      tslib: 2.9.1
 
   ts-log@3.0.3: {}
 
@@ -4740,6 +4859,27 @@ snapshots:
       tsx: 4.23.16
       yaml: 2.9.1
 
+  vitest@5.1.2(@types/node@24.9.2)(msw@3.0.13(@types/node@24.9.2)(graphql@16.15.0)(typescript@5.9.3)(vite@8.4.6(@types/node@24.9.2)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1)))(vite@8.4.6(@types/node@24.9.2)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1)):
+    dependencies:
+      '@types/chai': 5.2.3
+      '@vitest/mocker': 5.1.2(msw@3.0.13(@types/node@24.9.2)(graphql@16.15.0)(typescript@5.9.3)(vite@8.4.6(@types/node@24.9.2)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1)))(vite@8.4.6(@types/node@24.9.2)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1))
+      chai: 6.3.0
+      es-module-lexer: 2.3.2
+      expect-type: 1.4.0
+      magic-string: 1.5.3
+      obug: 3.0.0
+      picomatch: 4.0.7
+      std-env: 4.3.0
+      tinybench: 6.2.6
+      tinyexec: 1.6.0
+      tinyglobby: 0.2.17
+      vite: 8.4.6(@types/node@24.9.2)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1)
+      why-is-node-running: 3.2.1
+    optionalDependencies:
+      '@types/node': 24.9.2
+    transitivePeerDependencies:
+      - msw
+
   vitest@5.1.2(@types/node@24.9.2)(msw@3.0.13(@types/node@24.9.2)(graphql@17.1.0)(typescript@5.9.3)(vite@8.4.6(@types/node@24.9.2)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1)))(vite@8.4.6(@types/node@24.9.2)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1)):
     dependencies:
       '@types/chai': 5.2.3
@@ -4804,3 +4944,9 @@ snapshots:
       yargs-parser: 22.0.1
 
   yoctocolors@2.2.0: {}
+
+  zen-observable-ts@1.2.5:
+    dependencies:
+      zen-observable: 0.8.15
+
+  zen-observable@0.8.15: {}
