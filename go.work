@@ -8,5 +8,6 @@ use (
 	./pkg/events
 	./pkg/auth
 	./pkg/apierrors
+	./pkg/broker/kafka
 	./services/example-orders
 )
