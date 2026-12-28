@@ -9,5 +9,6 @@ use (
 	./pkg/auth
 	./pkg/apierrors
 	./pkg/broker/kafka
+	./pkg/saga
 	./services/example-orders
 )
