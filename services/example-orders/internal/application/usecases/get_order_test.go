@@ -13,7 +13,7 @@ import (
 
 func TestGetOrderReturnsSavedOrder(t *testing.T) {
 	repo := memory.NewOrderRepository()
-	order, err := domain.NewOrder("customer-1", "", sampleItems())
+	order, err := domain.NewOrder("customer-1", sampleItems())
 	if err != nil {
 		t.Fatalf("NewOrder() error = %v", err)
 	}

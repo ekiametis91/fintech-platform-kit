@@ -1,13 +1,19 @@
 // Command api runs example-orders: this kit's one demonstration service,
 // wiring pkg/money, pkg/events, pkg/resilience, pkg/concurrency,
-// pkg/observability and pkg/auth together over a hexagonal layout. Its
-// default wiring uses the in-memory adapters, so `go run ./cmd/api` works
-// with nothing but a Redis instance (REDIS_ADDR, default
-// localhost:6379) for the idempotency lock.
+// pkg/observability and pkg/auth together over a hexagonal layout.
+// With no DATABASE_URL set, it wires the in-memory adapters, so
+// `go run ./cmd/api` works with nothing but a Redis instance
+// (REDIS_ADDR, default localhost:6379) for the idempotency lock; with
+// DATABASE_URL set, it wires the real Postgres adapters (see
+// migrations/0001_init.sql) instead. Either way the use cases and the
+// HTTP handler are built against the same ports.OrderRepository and
+// events.OutboxWriter interfaces — this function is the only place
+// that decides which adapter answers them.
 package main
 
 import (
 	"context"
+	"log/slog"
 	"net/http"
 	"os"
 
@@ -16,8 +22,11 @@ import (
 	"github.com/ekiametis91/go-fintech-saas-kit/pkg/observability"
 	httpadapter "github.com/ekiametis91/go-fintech-saas-kit/services/example-orders/internal/adapters/inbound/http"
 	"github.com/ekiametis91/go-fintech-saas-kit/services/example-orders/internal/adapters/outbound/memory"
+	"github.com/ekiametis91/go-fintech-saas-kit/services/example-orders/internal/adapters/outbound/postgres"
+	"github.com/ekiametis91/go-fintech-saas-kit/services/example-orders/internal/application/ports"
 	"github.com/ekiametis91/go-fintech-saas-kit/services/example-orders/internal/application/usecases"
 	"github.com/go-chi/chi/v5"
+	"github.com/jackc/pgx/v5/pgxpool"
 	"github.com/redis/go-redis/v9"
 	"go.opentelemetry.io/otel"
 )
@@ -59,8 +68,11 @@ func main() {
 		os.Exit(1)
 	}
 
-	orderRepo := memory.NewOrderRepository()
-	outbox := events.NewInMemoryOutbox()
+	orderRepo, outbox, err := newRepositoryAndOutbox(context.Background(), logger)
+	if err != nil {
+		logger.Error("failed to set up storage", "error", err)
+		os.Exit(1)
+	}
 	gateway := memory.NewFakePaymentGateway(0)
 
 	createOrder := usecases.NewCreateOrderUseCase(orderRepo, outbox, gateway, redisClient, paymentMetrics, logger)
@@ -77,4 +89,27 @@ func main() {
 		logger.Error("server stopped", "error", err)
 		os.Exit(1)
 	}
+}
+
+// newRepositoryAndOutbox is the one place this service decides between
+// its in-memory adapters (no DATABASE_URL: fast, disposable, exactly
+// what the test suite and a first `go run` use) and its real Postgres
+// adapters (DATABASE_URL set: durable, what a deployed instance should
+// run). Both pairs satisfy the same ports.OrderRepository and
+// events.OutboxWriter interfaces, so nothing past this function — not
+// the use cases, not the HTTP handler — knows or cares which one it
+// got.
+func newRepositoryAndOutbox(ctx context.Context, logger *slog.Logger) (ports.OrderRepository, events.OutboxWriter, error) {
+	databaseURL := os.Getenv("DATABASE_URL")
+	if databaseURL == "" {
+		logger.Info("DATABASE_URL not set; using in-memory storage")
+		return memory.NewOrderRepository(), events.NewInMemoryOutbox(), nil
+	}
+
+	logger.Info("DATABASE_URL set; using Postgres storage")
+	pool, err := pgxpool.New(ctx, databaseURL)
+	if err != nil {
+		return nil, nil, err
+	}
+	return postgres.NewOrderRepository(pool), postgres.NewOutbox(pool), nil
 }
