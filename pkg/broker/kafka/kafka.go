@@ -102,6 +102,18 @@ func (c *Consumer) Subscribe(ctx context.Context, topic string, handler events.H
 		Brokers: c.brokers,
 		GroupID: c.groupID,
 		Topic:   topic,
+		// WatchPartitionChanges matters most the first time a consumer
+		// group joins a topic nothing has published to yet (every
+		// fresh docker compose up, and any consumer that starts
+		// before its producer's first write): without it, kafka-go
+		// discovers 0 partitions once, at startup, and never looks
+		// again — the group sits assigned to nothing forever, even
+		// after the topic is auto-created and gets messages, until the
+		// process restarts and rejoins from scratch. Caught by an
+		// actual end-to-end Compose run of ADR 0011's choreography,
+		// not by a unit test — events.InMemoryBroker has no such
+		// failure mode to catch it, so this one is real-infra-only.
+		WatchPartitionChanges: true,
 	})
 	defer reader.Close()
 

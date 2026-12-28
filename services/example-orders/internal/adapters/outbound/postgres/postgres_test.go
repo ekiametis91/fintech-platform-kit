@@ -40,7 +40,7 @@ func testPool(t *testing.T) *pgxpool.Pool {
 func newTestOrder(t *testing.T) *domain.Order {
 	t.Helper()
 	price := money.FromCents(1999, "USD")
-	order, err := domain.NewOrder("customer-1", []domain.LineItem{{SKU: "SKU-1", Quantity: 2, UnitPrice: price}})
+	order, err := domain.NewOrder("customer-1", "", []domain.LineItem{{SKU: "SKU-1", Quantity: 2, UnitPrice: price}})
 	if err != nil {
 		t.Fatalf("domain.NewOrder: %v", err)
 	}

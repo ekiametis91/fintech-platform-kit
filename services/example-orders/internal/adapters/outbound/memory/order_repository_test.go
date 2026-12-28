@@ -13,7 +13,7 @@ import (
 
 func TestSaveThenFindByID(t *testing.T) {
 	repo := NewOrderRepository()
-	order, err := domain.NewOrder("customer-1", []domain.LineItem{
+	order, err := domain.NewOrder("customer-1", "", []domain.LineItem{
 		{SKU: "sku-1", Quantity: 1, UnitPrice: money.FromCents(100, "BRL")},
 	})
 	if err != nil {

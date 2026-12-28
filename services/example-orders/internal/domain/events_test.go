@@ -9,7 +9,7 @@ import (
 func TestOrderEvents(t *testing.T) {
 	newOrder := func(t *testing.T) *Order {
 		t.Helper()
-		order, err := NewOrder("customer-1", []LineItem{
+		order, err := NewOrder("customer-1", "", []LineItem{
 			{SKU: "sku-1", Quantity: 1, UnitPrice: money.FromCents(100, "BRL")},
 		})
 		if err != nil {
@@ -83,7 +83,7 @@ func TestOrderEvents(t *testing.T) {
 }
 
 func TestClearEventsEmptiesTheList(t *testing.T) {
-	order, err := NewOrder("customer-1", []LineItem{
+	order, err := NewOrder("customer-1", "", []LineItem{
 		{SKU: "sku-1", Quantity: 1, UnitPrice: money.FromCents(100, "BRL")},
 	})
 	if err != nil {

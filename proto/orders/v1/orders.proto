@@ -28,6 +28,10 @@ message CreateOrderRequest {
   string idempotency_key = 1;
   string customer_id = 2;
   repeated OrderItem items = 3;
+  // wallet_id, when set, pays this order from a wallet-ledger balance
+  // instead of through PaymentGateway — see ADR 0011. Leave it unset
+  // for the original, synchronous card-charge path.
+  string wallet_id = 4;
 }
 
 message Order {
@@ -36,6 +40,7 @@ message Order {
   int64 total_cents = 3;
   string currency = 4;
   string status = 5;
+  string wallet_id = 6;
 }
 
 message CreateOrderResponse {

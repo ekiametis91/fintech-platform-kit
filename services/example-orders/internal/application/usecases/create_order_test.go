@@ -37,7 +37,7 @@ func TestCreateOrderSucceedsAndWritesOutboxEvent(t *testing.T) {
 	uc, repo, outbox, _ := newTestUseCase(t, 0)
 	ctx := context.Background()
 
-	order, err := uc.Execute(ctx, "idem-1", "customer-1", sampleItems())
+	order, err := uc.Execute(ctx, "idem-1", "customer-1", "", sampleItems())
 	if err != nil {
 		t.Fatalf("Execute() error = %v", err)
 	}
@@ -70,6 +70,47 @@ func TestCreateOrderSucceedsAndWritesOutboxEvent(t *testing.T) {
 	}
 }
 
+// TestCreateOrderWithWalletIDSkipsGatewayAndStaysPending covers the
+// other half of ADR 0011: when the caller asks to pay from a wallet,
+// Execute must not touch PaymentGateway at all (gateway's own
+// FakePaymentGateway would otherwise flip the order to confirmed) —
+// the order is saved Pending, with only OrderCreated in the outbox,
+// and settling it is wallet-ledger's settlement consumer's job later.
+func TestCreateOrderWithWalletIDSkipsGatewayAndStaysPending(t *testing.T) {
+	uc, repo, outbox, gateway := newTestUseCase(t, 0)
+	ctx := context.Background()
+
+	order, err := uc.Execute(ctx, "idem-1", "customer-1", "wallet-1", sampleItems())
+	if err != nil {
+		t.Fatalf("Execute() error = %v", err)
+	}
+	if order.Status != domain.StatusPending {
+		t.Fatalf("Status = %q, want pending", order.Status)
+	}
+	if order.WalletID != "wallet-1" {
+		t.Fatalf("WalletID = %q, want wallet-1", order.WalletID)
+	}
+	if gateway.Calls() != 0 {
+		t.Fatalf("gateway.Calls() = %d, want 0 — wallet-paid orders never call PaymentGateway", gateway.Calls())
+	}
+
+	saved, err := repo.FindByID(ctx, order.ID)
+	if err != nil {
+		t.Fatalf("FindByID() error = %v", err)
+	}
+	if saved.Status != domain.StatusPending || saved.WalletID != "wallet-1" {
+		t.Fatalf("saved = %+v, want pending with WalletID wallet-1", saved)
+	}
+
+	unpublished, err := outbox.FetchUnpublished(ctx, 0)
+	if err != nil {
+		t.Fatalf("FetchUnpublished() error = %v", err)
+	}
+	if len(unpublished) != 1 || unpublished[0].Type != "OrderCreated" {
+		t.Fatalf("outbox events = %+v, want exactly 1 OrderCreated", unpublished)
+	}
+}
+
 func TestCreateOrderRetriesTransientPaymentFailures(t *testing.T) {
 	// FakePaymentGateway fails the first 2 calls, succeeds the 3rd —
 	// well within resilience.DefaultRetryConfig's 4 attempts, so the
@@ -78,7 +119,7 @@ func TestCreateOrderRetriesTransientPaymentFailures(t *testing.T) {
 	uc, _, _, gateway := newTestUseCase(t, 2)
 	ctx := context.Background()
 
-	order, err := uc.Execute(ctx, "idem-1", "customer-1", sampleItems())
+	order, err := uc.Execute(ctx, "idem-1", "customer-1", "", sampleItems())
 	if err != nil {
 		t.Fatalf("Execute() error = %v", err)
 	}
@@ -98,7 +139,7 @@ func TestCreateOrderMarksOrderFailedWhenPaymentNeverSucceeds(t *testing.T) {
 	uc, repo, _, _ := newTestUseCase(t, 10)
 	ctx := context.Background()
 
-	order, err := uc.Execute(ctx, "idem-1", "customer-1", sampleItems())
+	order, err := uc.Execute(ctx, "idem-1", "customer-1", "", sampleItems())
 	if err != nil {
 		t.Fatalf("Execute() error = %v, want nil (a declined payment is not a use-case error)", err)
 	}
@@ -119,7 +160,7 @@ func TestCreateOrderRejectsEmptyItems(t *testing.T) {
 	uc, _, _, _ := newTestUseCase(t, 0)
 	ctx := context.Background()
 
-	_, err := uc.Execute(ctx, "idem-1", "customer-1", nil)
+	_, err := uc.Execute(ctx, "idem-1", "customer-1", "", nil)
 	if !errors.Is(err, domain.ErrEmptyOrder) {
 		t.Fatalf("Execute() error = %v, want ErrEmptyOrder", err)
 	}
@@ -135,10 +176,10 @@ func TestCreateOrderSameIdempotencyKeySerializes(t *testing.T) {
 	uc, _, _, gateway := newTestUseCase(t, 0)
 	ctx := context.Background()
 
-	if _, err := uc.Execute(ctx, "idem-shared", "customer-1", sampleItems()); err != nil {
+	if _, err := uc.Execute(ctx, "idem-shared", "customer-1", "", sampleItems()); err != nil {
 		t.Fatalf("first Execute() error = %v", err)
 	}
-	if _, err := uc.Execute(ctx, "idem-shared", "customer-1", sampleItems()); err != nil {
+	if _, err := uc.Execute(ctx, "idem-shared", "customer-1", "", sampleItems()); err != nil {
 		t.Fatalf("second Execute() error = %v", err)
 	}
 	if gateway.Calls() != 2 {

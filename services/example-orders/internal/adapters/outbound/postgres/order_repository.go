@@ -83,10 +83,10 @@ func (r *OrderRepository) Save(ctx context.Context, tx any, order *domain.Order)
 	}
 
 	_, err = q.Exec(ctx, `
-		INSERT INTO orders (id, customer_id, total_cents, currency, status, created_at)
-		VALUES ($1, $2, $3, $4, $5, $6)
+		INSERT INTO orders (id, customer_id, total_cents, currency, status, created_at, wallet_id)
+		VALUES ($1, $2, $3, $4, $5, $6, $7)
 		ON CONFLICT (id) DO UPDATE SET status = EXCLUDED.status
-	`, order.ID, order.CustomerID, order.Total.Cents(), string(order.Total.Currency()), string(order.Status), order.CreatedAt)
+	`, order.ID, order.CustomerID, order.Total.Cents(), string(order.Total.Currency()), string(order.Status), order.CreatedAt, order.WalletID)
 	if err != nil {
 		return fmt.Errorf("postgres: upsert order: %w", err)
 	}
@@ -118,12 +118,13 @@ func (r *OrderRepository) FindByID(ctx context.Context, id uuid.UUID) (*domain.O
 		currency   string
 		status     string
 		createdAt  time.Time
+		walletID   string
 	)
 
 	err := r.pool.QueryRow(ctx, `
-		SELECT customer_id, total_cents, currency, status, created_at
+		SELECT customer_id, total_cents, currency, status, created_at, wallet_id
 		FROM orders WHERE id = $1
-	`, id).Scan(&customerID, &totalCents, &currency, &status, &createdAt)
+	`, id).Scan(&customerID, &totalCents, &currency, &status, &createdAt, &walletID)
 	if err != nil {
 		if errors.Is(err, pgx.ErrNoRows) {
 			return nil, ports.ErrOrderNotFound
@@ -139,6 +140,7 @@ func (r *OrderRepository) FindByID(ctx context.Context, id uuid.UUID) (*domain.O
 	return &domain.Order{
 		ID:         id,
 		CustomerID: customerID,
+		WalletID:   walletID,
 		Items:      items,
 		Total:      money.FromCents(totalCents, money.Currency(currency)),
 		Status:     domain.Status(status),

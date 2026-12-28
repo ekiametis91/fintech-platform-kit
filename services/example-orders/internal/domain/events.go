@@ -20,8 +20,14 @@ type DomainEvent interface {
 type OrderCreated struct {
 	OrderID    uuid.UUID `json:"order_id"`
 	CustomerID string    `json:"customer_id"`
-	TotalCents int64     `json:"total_cents"`
-	Currency   string    `json:"currency"`
+	// WalletID, non-empty, is wallet-ledger's cross-service signal
+	// (ADR 0011) that this order is awaiting an asynchronous wallet
+	// debit rather than already settled through PaymentGateway —
+	// wallet-ledger's own settlement consumer is this field's only
+	// reader.
+	WalletID   string `json:"wallet_id,omitempty"`
+	TotalCents int64  `json:"total_cents"`
+	Currency   string `json:"currency"`
 	// OccurredAt is when the domain considers this to have happened —
 	// not necessarily the same instant the outbox envelope wrapping it
 	// gets written, a transaction or two later.

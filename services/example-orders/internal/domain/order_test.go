@@ -13,7 +13,7 @@ func TestNewOrderComputesTotalFromItems(t *testing.T) {
 		{SKU: "sku-2", Quantity: 1, UnitPrice: money.FromCents(500, "BRL")},
 	}
 
-	order, err := NewOrder("customer-1", items)
+	order, err := NewOrder("customer-1", "", items)
 	if err != nil {
 		t.Fatalf("NewOrder() error = %v", err)
 	}
@@ -26,7 +26,7 @@ func TestNewOrderComputesTotalFromItems(t *testing.T) {
 }
 
 func TestNewOrderRejectsEmptyItems(t *testing.T) {
-	_, err := NewOrder("customer-1", nil)
+	_, err := NewOrder("customer-1", "", nil)
 	if !errors.Is(err, ErrEmptyOrder) {
 		t.Fatalf("NewOrder() error = %v, want ErrEmptyOrder", err)
 	}
@@ -38,14 +38,14 @@ func TestNewOrderRejectsMixedCurrencies(t *testing.T) {
 		{SKU: "sku-2", Quantity: 1, UnitPrice: money.FromCents(500, "USD")},
 	}
 
-	_, err := NewOrder("customer-1", items)
+	_, err := NewOrder("customer-1", "", items)
 	if !errors.Is(err, money.ErrCurrencyMismatch) {
 		t.Fatalf("NewOrder() error = %v, want ErrCurrencyMismatch", err)
 	}
 }
 
 func TestConfirmThenFailIsRejected(t *testing.T) {
-	order, err := NewOrder("customer-1", []LineItem{{SKU: "sku-1", Quantity: 1, UnitPrice: money.FromCents(100, "BRL")}})
+	order, err := NewOrder("customer-1", "", []LineItem{{SKU: "sku-1", Quantity: 1, UnitPrice: money.FromCents(100, "BRL")}})
 	if err != nil {
 		t.Fatalf("NewOrder() error = %v", err)
 	}
@@ -72,7 +72,7 @@ func TestConfirmThenFailIsRejected(t *testing.T) {
 }
 
 func TestFailFromPending(t *testing.T) {
-	order, err := NewOrder("customer-1", []LineItem{{SKU: "sku-1", Quantity: 1, UnitPrice: money.FromCents(100, "BRL")}})
+	order, err := NewOrder("customer-1", "", []LineItem{{SKU: "sku-1", Quantity: 1, UnitPrice: money.FromCents(100, "BRL")}})
 	if err != nil {
 		t.Fatalf("NewOrder() error = %v", err)
 	}

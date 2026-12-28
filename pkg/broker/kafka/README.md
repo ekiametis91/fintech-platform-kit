@@ -32,7 +32,16 @@ err := consumer.Subscribe(ctx, "orders.events", func(ctx context.Context, e even
   only after `handler` returns `nil`. A handler error (or a crash
   before the commit) means the same message is redelivered. A handler
   that isn't idempotent under redelivery is a bug — pair it with an
-  `events.InboxStore` keyed on `event.ID`.
+  `events.InboxStore` keyed on `event.ID`, exactly as
+  `services/wallet-ledger`'s projector does.
+- **`WatchPartitionChanges: true`, always set**: without it, a
+  consumer group that joins a topic before that topic has ever had a
+  message gets assigned zero partitions and never notices once the
+  topic is created and starts getting messages — no error, it just
+  silently never delivers anything, until the process restarts and
+  rejoins from scratch. This hit ADR 0011's own choreography on its
+  first real `docker compose up`, where every service starts cold
+  together; see that ADR's "Consequences" for the full story.
 
 ## Removing this
 

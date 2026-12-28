@@ -76,6 +76,19 @@ needs the authoritative, just-written state. See ADR 0008, and that
 adapter's own README for the MongoDB alternative and how to remove
 CQRS entirely.
 
+## Settling example-orders' wallet-paid checkouts
+
+`internal/settlement` consumes `example-orders.events`: an
+`OrderCreated` with `wallet_id` set is a withdrawal request, handled
+through the exact same `WithdrawUseCase` the HTTP/ConnectRPC handlers
+call. The outcome — paid, or one of a few expected rejections
+(insufficient funds, fraud check denied, …) — is reported back as
+`OrderPaymentSettled` on this service's own outbox, for
+example-orders' mirroring consumer to confirm or fail the order. This
+is choreography, not a call: wallet-ledger never calls example-orders,
+and nothing in `WithdrawUseCase` knows this consumer exists. See ADR
+0011.
+
 ## Fault tolerance: retry + circuit breaker
 
 `WithdrawUseCase` calls an external `ports.FraudCheck` before debiting
@@ -91,6 +104,7 @@ go run ./cmd/api        # HTTP server, port 8081
 go run ./cmd/relay      # outbox relay — reads outbox_events, publishes them
 go run ./cmd/reconcile  # one-shot reconciliation, meant for cron
 go run ./cmd/projector  # CQRS projector (needs Kafka + Elasticsearch + Postgres)
+go run ./cmd/settlement-consumer  # ADR 0011 choreography (needs Kafka + Postgres)
 ```
 
 With no `DATABASE_URL`, `cmd/api` uses every in-memory adapter — no
@@ -110,6 +124,7 @@ service's relay and its api onto them.
   `newPublisher` — see `pkg/broker/kafka/README.md`.
 - **No saga/transfers**: delete `TransferUseCase`, its route, and the
   `pkg/saga` dependency from `go.mod`.
+- **No cross-service checkout choreography, keep everything else**: ADR 0011's own "Removing this" section.
 - **The whole service**: delete this directory, drop it from the root
   `go.work`'s `use` block and the Makefile's `MODULES` list, and remove
   its block from `docker-compose.yml`.

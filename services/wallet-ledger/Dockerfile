@@ -13,9 +13,11 @@ RUN go build -o /out/api ./cmd/api
 RUN go build -o /out/relay ./cmd/relay
 RUN go build -o /out/projector ./cmd/projector
 RUN go build -o /out/reconcile ./cmd/reconcile
+RUN go build -o /out/settlement-consumer ./cmd/settlement-consumer
 
-# Four final stages — docker-compose.cqrs.yml's wallet-ledger-api,
-# wallet-ledger-relay, wallet-ledger-projector and wallet-ledger-reconcile
+# Five final stages — docker-compose.cqrs.yml's wallet-ledger-api,
+# wallet-ledger-relay, wallet-ledger-projector,
+# wallet-ledger-reconcile and wallet-ledger-settlement-consumer
 # services each pick their own via `target:`, sharing the build stage
 # above.
 FROM gcr.io/distroless/static-debian12 AS api
@@ -34,3 +36,7 @@ ENTRYPOINT ["/projector"]
 FROM gcr.io/distroless/static-debian12 AS reconcile
 COPY --from=build /out/reconcile /reconcile
 ENTRYPOINT ["/reconcile"]
+
+FROM gcr.io/distroless/static-debian12 AS settlement-consumer
+COPY --from=build /out/settlement-consumer /settlement-consumer
+ENTRYPOINT ["/settlement-consumer"]

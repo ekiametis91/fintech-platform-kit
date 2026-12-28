@@ -60,27 +60,33 @@ func NewCreateOrderUseCase(
 	}
 }
 
-// Execute runs the use case under an idempotency lock on idempotencyKey,
-// charging through PaymentGateway and persisting the order together
-// with its outbox event(s) in one transaction.
-func (uc *CreateOrderUseCase) Execute(ctx context.Context, idempotencyKey, customerID string, items []domain.LineItem) (*domain.Order, error) {
+// Execute runs the use case under an idempotency lock on idempotencyKey.
+// walletID is empty for the original golden path (charge through
+// PaymentGateway, synchronously, before returning); non-empty means
+// "pay from this wallet instead" — the order is left Pending and
+// persisted as-is, and wallet-ledger's settlement consumer confirms
+// or fails it later, asynchronously, over Kafka (ADR 0011). Nothing
+// about the walletID=="" path below changed.
+func (uc *CreateOrderUseCase) Execute(ctx context.Context, idempotencyKey, customerID, walletID string, items []domain.LineItem) (*domain.Order, error) {
 	lockKey := "order:create:" + idempotencyKey
 
 	var result *domain.Order
 	err := redislock.WithLock(ctx, uc.redis, lockKey, 10*time.Second, func(ctx context.Context) error {
-		order, err := domain.NewOrder(customerID, items)
+		order, err := domain.NewOrder(customerID, walletID, items)
 		if err != nil {
 			return fmt.Errorf("create order: %w", err)
 		}
 
-		chargeErr := uc.charge(ctx, order)
-		if chargeErr != nil {
-			if failErr := order.Fail(); failErr != nil {
-				return failErr
+		if walletID == "" {
+			chargeErr := uc.charge(ctx, order)
+			if chargeErr != nil {
+				if failErr := order.Fail(); failErr != nil {
+					return failErr
+				}
+				uc.logger.WarnContext(ctx, "payment declined", "order_id", order.ID, "error", chargeErr)
+			} else if err := order.Confirm(); err != nil {
+				return err
 			}
-			uc.logger.WarnContext(ctx, "payment declined", "order_id", order.ID, "error", chargeErr)
-		} else if err := order.Confirm(); err != nil {
-			return err
 		}
 
 		if err := persistOrder(ctx, uc.repo, uc.outbox, order); err != nil {

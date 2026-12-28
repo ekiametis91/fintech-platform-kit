@@ -56,10 +56,15 @@ func (l LineItem) Subtotal() money.Money {
 type Order struct {
 	ID         uuid.UUID
 	CustomerID string
-	Items      []LineItem
-	Total      money.Money
-	Status     Status
-	CreatedAt  time.Time
+	// WalletID, when non-empty, means this order is paid from a
+	// wallet-ledger balance rather than through PaymentGateway — see
+	// CreateOrderUseCase.Execute and ADR 0011. Empty is the original,
+	// unchanged golden path.
+	WalletID  string
+	Items     []LineItem
+	Total     money.Money
+	Status    Status
+	CreatedAt time.Time
 
 	events []DomainEvent
 }
@@ -87,7 +92,7 @@ func (o *Order) recordEvent(e DomainEvent) {
 // is empty, and propagates money.ErrCurrencyMismatch if the items don't
 // all share one currency — an order has exactly one total, in exactly
 // one currency.
-func NewOrder(customerID string, items []LineItem) (*Order, error) {
+func NewOrder(customerID, walletID string, items []LineItem) (*Order, error) {
 	if len(items) == 0 {
 		return nil, ErrEmptyOrder
 	}
@@ -104,6 +109,7 @@ func NewOrder(customerID string, items []LineItem) (*Order, error) {
 	order := &Order{
 		ID:         uuid.New(),
 		CustomerID: customerID,
+		WalletID:   walletID,
 		Items:      items,
 		Total:      total,
 		Status:     StatusPending,
@@ -112,6 +118,7 @@ func NewOrder(customerID string, items []LineItem) (*Order, error) {
 	order.recordEvent(OrderCreated{
 		OrderID:    order.ID,
 		CustomerID: order.CustomerID,
+		WalletID:   order.WalletID,
 		TotalCents: order.Total.Cents(),
 		Currency:   string(order.Total.Currency()),
 		OccurredAt: order.CreatedAt,

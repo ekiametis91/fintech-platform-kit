@@ -1,6 +1,9 @@
-# Adds Kafka and Elasticsearch, and wires example-orders' relay and
-# wallet-ledger's api/projector/relay to use them instead of their
-# no-broker/no-CQRS fallbacks. Run together with the base file:
+# Adds Kafka and Elasticsearch, wires example-orders' relay and
+# wallet-ledger's api/projector to use them instead of their
+# no-broker/no-CQRS fallbacks, and brings up the projector and the two
+# settlement-consumer processes (ADR 0011's cross-service checkout
+# choreography) that have no reason to exist without a real broker.
+# Run together with the base file:
 #
 #   docker compose -f docker-compose.yml -f docker-compose.cqrs.yml up --build
 #
@@ -9,7 +12,9 @@
 # stays; nothing else here is referenced from the base file) — see
 # pkg/broker/kafka/README.md and
 # services/wallet-ledger/internal/adapters/outbound/elasticsearch/README.md
-# for the rest of what else to remove in code.
+# for the rest of what else to remove in code. Removing just the
+# choreography and keeping Kafka/CQRS otherwise is ADR 0011's own
+# "Removing this" section.
 
 services:
   kafka:
@@ -78,3 +83,36 @@ services:
       DATABASE_URL: postgres://postgres:devpassword@postgres-wallet-ledger:5432/wallet_ledger
       KAFKA_BROKERS: kafka:9092
       ELASTICSEARCH_URL: http://elasticsearch:9200
+
+  # The two halves of ADR 0011's checkout choreography: a wallet-paid
+  # order (example-orders-api's CreateOrder with wallet_id set) is
+  # debited here, asynchronously, and confirmed/failed back on
+  # example-orders' own side — see both services' internal/settlement
+  # package.
+  wallet-ledger-settlement-consumer:
+    build:
+      context: .
+      dockerfile: services/wallet-ledger/Dockerfile
+      target: settlement-consumer
+    depends_on:
+      postgres-wallet-ledger:
+        condition: service_healthy
+      kafka:
+        condition: service_started
+    environment:
+      DATABASE_URL: postgres://postgres:devpassword@postgres-wallet-ledger:5432/wallet_ledger
+      KAFKA_BROKERS: kafka:9092
+
+  example-orders-settlement-consumer:
+    build:
+      context: .
+      dockerfile: services/example-orders/Dockerfile
+      target: settlement-consumer
+    depends_on:
+      postgres-orders:
+        condition: service_healthy
+      kafka:
+        condition: service_started
+    environment:
+      DATABASE_URL: postgres://postgres:devpassword@postgres-orders:5432/example_orders
+      KAFKA_BROKERS: kafka:9092

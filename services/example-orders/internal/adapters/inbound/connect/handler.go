@@ -58,7 +58,7 @@ func (h *Handler) CreateOrder(ctx context.Context, req *connectrpc.Request[order
 		})
 	}
 
-	order, err := h.createOrder.Execute(ctx, msg.IdempotencyKey, msg.CustomerId, items)
+	order, err := h.createOrder.Execute(ctx, msg.IdempotencyKey, msg.CustomerId, msg.WalletId, items)
 	if err != nil {
 		return nil, toConnectError(h.createOrderError(ctx, err))
 	}
@@ -110,5 +110,6 @@ func toProtoOrder(order *domain.Order) *ordersv1.Order {
 		TotalCents: order.Total.Cents(),
 		Currency:   string(order.Total.Currency()),
 		Status:     string(order.Status),
+		WalletId:   order.WalletID,
 	}
 }

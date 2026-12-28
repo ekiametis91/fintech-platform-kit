@@ -48,14 +48,19 @@ type lineItemRequest struct {
 }
 
 type createOrderRequest struct {
-	IdempotencyKey string            `json:"idempotency_key"`
-	CustomerID     string            `json:"customer_id"`
-	Items          []lineItemRequest `json:"items"`
+	IdempotencyKey string `json:"idempotency_key"`
+	CustomerID     string `json:"customer_id"`
+	// WalletID, when set, pays this order from a wallet-ledger
+	// balance instead of through PaymentGateway — see ADR 0011. Omit
+	// it for the original, synchronous card-charge path.
+	WalletID string            `json:"wallet_id,omitempty"`
+	Items    []lineItemRequest `json:"items"`
 }
 
 type orderResponse struct {
 	ID         string `json:"id"`
 	CustomerID string `json:"customer_id"`
+	WalletID   string `json:"wallet_id,omitempty"`
 	TotalCents int64  `json:"total_cents"`
 	Currency   string `json:"currency"`
 	Status     string `json:"status"`
@@ -65,6 +70,7 @@ func toOrderResponse(order *domain.Order) orderResponse {
 	return orderResponse{
 		ID:         order.ID.String(),
 		CustomerID: order.CustomerID,
+		WalletID:   order.WalletID,
 		TotalCents: order.Total.Cents(),
 		Currency:   string(order.Total.Currency()),
 		Status:     string(order.Status),
@@ -95,7 +101,7 @@ func (h *Handler) handleCreateOrder(w http.ResponseWriter, r *http.Request) {
 		})
 	}
 
-	order, err := h.createOrder.Execute(r.Context(), req.IdempotencyKey, req.CustomerID, items)
+	order, err := h.createOrder.Execute(r.Context(), req.IdempotencyKey, req.CustomerID, req.WalletID, items)
 	if err != nil {
 		apierrors.WriteHTTP(w, h.createOrderError(r, err))
 		return

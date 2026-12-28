@@ -14,9 +14,11 @@ WORKDIR /src/services/example-orders
 ENV CGO_ENABLED=0 GOWORK=off
 RUN go build -o /out/api ./cmd/api
 RUN go build -o /out/relay ./cmd/relay
+RUN go build -o /out/settlement-consumer ./cmd/settlement-consumer
 
-# Two final stages, one per binary — docker-compose.yml's
-# example-orders-api and example-orders-relay each pick their own via
+# Three final stages — docker-compose.yml's example-orders-api and
+# example-orders-relay, and docker-compose.cqrs.yml's
+# example-orders-settlement-consumer, each pick their own via
 # `target:`, sharing the build stage above.
 FROM gcr.io/distroless/static-debian12 AS api
 COPY --from=build /out/api /api
@@ -26,3 +28,7 @@ ENTRYPOINT ["/api"]
 FROM gcr.io/distroless/static-debian12 AS relay
 COPY --from=build /out/relay /relay
 ENTRYPOINT ["/relay"]
+
+FROM gcr.io/distroless/static-debian12 AS settlement-consumer
+COPY --from=build /out/settlement-consumer /settlement-consumer
+ENTRYPOINT ["/settlement-consumer"]
