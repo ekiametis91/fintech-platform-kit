@@ -1,0 +1,149 @@
+# The GraphQL contract between apps/web and apps/bff — the one file
+# both sides agree on before either has to work: apps/bff implements
+# resolvers against it, apps/web runs codegen against it for typed
+# hooks and mocks its responses (MSW) until a resolver is real. See
+# docs/adr/0012-bff-graphql-connectrpc.md for why this file, not a
+# running server, is the contract.
+#
+# Money is always cents (Int) + an ISO 4217 currency code — the same
+# rule pkg/money enforces in Go and ADR 0010's protobuf contracts
+# carry over the wire. Never a float, here either.
+
+type Money {
+  cents: Int!
+  currency: String!
+}
+
+enum OrderStatus {
+  PENDING
+  CONFIRMED
+  FAILED
+}
+
+# orders.v1.Order (the response message) carries no line items — only
+# the request does. The BFF cannot show an order's items on a status
+# screen without a new backend field; it is left out here rather than
+# invented.
+type Order {
+  id: ID!
+  customerId: String!
+  """
+  Set only when this order is paid from a wallet-ledger balance
+  instead of a card — see ADR 0011 on the Go side. Null for the
+  original, synchronous checkout path.
+  """
+  walletId: String
+  total: Money!
+  status: OrderStatus!
+}
+
+input OrderItemInput {
+  sku: String!
+  quantity: Int!
+  unitPriceCents: Int!
+  currency: String!
+}
+
+input CreateOrderInput {
+  idempotencyKey: String!
+  customerId: String!
+  walletId: String
+  items: [OrderItemInput!]!
+}
+
+type Wallet {
+  id: ID!
+  ownerId: String!
+  balance: Money!
+  version: Int!
+}
+
+enum LedgerDirection {
+  CREDIT
+  DEBIT
+}
+
+type LedgerEntry {
+  id: ID!
+  direction: LedgerDirection!
+  amount: Money!
+  referenceId: String!
+  description: String!
+}
+
+# wallet.v1.Transaction (the CQRS projection — ADR 0008) carries no
+# timestamp field on the wire today; this type mirrors exactly what
+# SearchTransactions actually returns, not an idealized shape.
+type Transaction {
+  entryId: ID!
+  walletId: ID!
+  ownerId: String!
+  direction: LedgerDirection!
+  amount: Money!
+  referenceId: String!
+  description: String!
+}
+
+# wallet.v1.OpenWalletRequest carries no idempotency_key — opening a
+# wallet is naturally idempotent on (owner_id, currency) inside the
+# use case itself, unlike Deposit/Withdraw/Transfer.
+input OpenWalletInput {
+  ownerId: String!
+  currency: String!
+}
+
+input DepositInput {
+  idempotencyKey: String!
+  walletId: ID!
+  amountCents: Int!
+  currency: String!
+}
+
+input WithdrawInput {
+  idempotencyKey: String!
+  walletId: ID!
+  amountCents: Int!
+  currency: String!
+}
+
+input TransferInput {
+  idempotencyKey: String!
+  fromWalletId: ID!
+  toWalletId: ID!
+  amountCents: Int!
+  currency: String!
+}
+
+type Query {
+  order(id: ID!): Order
+
+  """
+  Resolved through a single DataLoader batching N
+  example-orders.GetOrder ConnectRPC calls — see ADR 0012. A client
+  watching several orders at once (an order-history screen polling
+  every row) sends one GraphQL request instead of N; repeated ids
+  within that request are de-duplicated, not fetched twice.
+  """
+  orders(ids: [ID!]!): [Order]!
+
+  """The ledger itself — strongly consistent, read straight from the source of truth."""
+  walletStatement(walletId: ID!): [LedgerEntry!]!
+
+  """The CQRS projection — eventually consistent, explicitly so (ADR 0008 on the Go side)."""
+  searchTransactions(walletId: ID, direction: LedgerDirection, referenceId: String): [Transaction!]!
+}
+
+type Mutation {
+  createOrder(input: CreateOrderInput!): Order!
+  openWallet(input: OpenWalletInput!): Wallet!
+  deposit(input: DepositInput!): Wallet!
+  withdraw(input: WithdrawInput!): Wallet!
+  """
+  wallet.v1.TransferResponse carries no body — Transfer only confirms
+  the move happened, under the same lock/ledger invariant as every
+  other wallet-ledger write. A screen wanting the resulting balances
+  re-reads them (walletStatement), the same way the REST/ConnectRPC
+  caller would have to.
+  """
+  transfer(input: TransferInput!): Boolean!
+}

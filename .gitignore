@@ -31,3 +31,11 @@ crash.*.log
 .env
 .env.*
 !.env.example
+
+# web/ (pnpm + Turborepo) build output and dependencies — the
+# generated ConnectRPC client code under web/apps/bff/src/gen is
+# committed like every other generated-code tree in this kit (ADR
+# 0010/0012); only compiled output and installed packages are not.
+node_modules/
+dist/
+.turbo/

@@ -1,0 +1,22 @@
+# Generates TypeScript message types + service descriptors for both
+# services into the BFF's own tree — the BFF is the only TypeScript
+# consumer of either .proto file (ADR 0010, ADR 0012), so there is no
+# shared "generated client" npm package, matching the no-shared-module
+# rule the Go templates already follow.
+#
+# protoc-gen-es v2 alone is enough: it generates a GenService
+# descriptor per RPC service, and @connectrpc/connect's createClient()
+# builds a typed client straight from that descriptor — the separate
+# protoc-gen-connect-es plugin only exists for Connect-ES v1 and is
+# not used here.
+#
+#   buf generate --template buf.gen.ts.yaml --path orders/v1 --path wallet/v1 --path common/v1
+#
+# (see Makefile's `proto-ts` target). Requires @bufbuild/protoc-gen-es
+# on PATH — installed as a devDependency of web/apps/bff.
+version: v2
+plugins:
+  - local: protoc-gen-es
+    out: ../web/apps/bff/src/gen
+    opt:
+      - target=ts

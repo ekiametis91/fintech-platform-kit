@@ -1,6 +1,6 @@
 MODULES := pkg/money pkg/observability pkg/resilience pkg/concurrency pkg/events pkg/auth pkg/apierrors pkg/broker/kafka pkg/saga services/example-orders services/wallet-ledger
 
-.PHONY: build test vet fmt fmt-check tidy ci tf-fmt-check tf-validate proto-lint proto-breaking proto-go
+.PHONY: build test vet fmt fmt-check tidy ci tf-fmt-check tf-validate proto-lint proto-breaking proto-go proto-ts
 
 # Every target loops over each module with GOWORK=off: the one way this
 # kit is known to build correctly on every Go toolchain (see README,
@@ -65,3 +65,11 @@ proto-go:
 	cd proto && buf generate --template buf.gen.orders-go.yaml --path orders/v1 --path common/v1
 	cd proto && buf generate --template buf.gen.wallet-go.yaml --path wallet/v1 --path common/v1
 	cd proto && buf generate --template buf.gen.orders-wallet-client-go.yaml --path wallet/v1 --path common/v1
+
+# TypeScript client for the BFF (ADR 0012). Run `pnpm install` in
+# web/ at least once first, so protoc-gen-es is on PATH via
+# web/apps/bff/node_modules/.bin (pnpm keeps a devDependency's bin
+# symlink in the package that declared it, not hoisted to the
+# workspace root).
+proto-ts:
+	PATH="$$PATH:$(CURDIR)/web/apps/bff/node_modules/.bin" sh -c 'cd proto && buf generate --template buf.gen.ts.yaml --path orders/v1 --path wallet/v1 --path common/v1'
