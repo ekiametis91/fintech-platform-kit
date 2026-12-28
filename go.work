@@ -11,4 +11,5 @@ use (
 	./pkg/broker/kafka
 	./pkg/saga
 	./services/example-orders
+	./services/wallet-ledger
 )

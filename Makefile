@@ -1,4 +1,4 @@
-MODULES := pkg/money pkg/observability pkg/resilience pkg/concurrency pkg/events pkg/auth pkg/apierrors pkg/broker/kafka pkg/saga services/example-orders
+MODULES := pkg/money pkg/observability pkg/resilience pkg/concurrency pkg/events pkg/auth pkg/apierrors pkg/broker/kafka pkg/saga services/example-orders services/wallet-ledger
 
 .PHONY: build test vet fmt fmt-check tidy ci tf-fmt-check tf-validate
 
